@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bodega El Arca</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #f8f9fa;
+            --bg-secondary: #ffffff;
+            --bg-card: #ffffff;
+            --gold: #d4af37;
+            --gold-dark: #b8962e;
+            --black: #121212;
+            --text-dark: #1f2937;
+            --text-muted: #6b7280;
+            --border-color: #e5e7eb;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-primary);
+            color: var(--text-dark);
+            line-height: 1.6;
+            padding-bottom: 60px;
+            scroll-behavior: smooth;
+        }
+
+        /* Header & Navigation */
+        header {
+            background-color: var(--bg-secondary);
+            border-bottom: 2px solid var(--gold);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--black);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo i {
+            color: var(--gold);
+        }
+
+        /* Floating Pill Nav Effect (Light Theme) */
+        .pill-nav-wrapper {
+            background-color: #f1f5f9;
+            border: 1px solid var(--border-color);
+            padding: 5px;
+            border-radius: 50px;
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .pill-nav {
+            display: flex;
+            list-style: none;
+            position: relative;
+            z-index: 2;
+        }
+
+        .pill-nav li a {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 0.5rem 1.2rem;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 0.95rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+
+        .pill-nav li.active a, .pill-nav li a:hover {
+            color: #ffffff;
+        }
+
+        .pill-nav li.active a {
+            font-weight: 600;
+        }
+
+        /* Sliding Background Pill */
+        .nav-indicator {
+            position: absolute;
+            top: 5px;
+            bottom: 5px;
+            left: 5px;
+            background-color: var(--black);
+            border-radius: 40px;
+            transition: all 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 1;
+            box-shadow: 0 2px 6px rgba(0,0,0,0.2);
+        }
+
+        .cart-icon-btn {
+            background: none;
+            border: none;
+            color: var(--black);
+            font-size: 1.5rem;
+            cursor: pointer;
+            position: relative;
+        }
+
+        .cart-badge {
+            position: absolute;
+            top: -8px;
+            right: -10px;
+            background-color: var(--gold);
+            color: var(--black);
+            font-size: 0.75rem;
+            font-weight: bold;
+            border-radius: 50%;
+            padding: 2px 6px;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(rgba(255, 255, 255, 0.9), rgba(255, 255, 255, 0.95)), url('https://images.unsplash.com/photo-1578916171728-46686eac8d58?auto=format&fit=crop&w=1200&q=80') center/cover;
+            text-align: center;
+            padding: 5rem 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            color: var(--black);
+            margin-bottom: 1rem;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+        }
+
+        .hero h1 span {
+            color: var(--gold-dark);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 600px;
+            margin: 0 auto 2rem auto;
+            color: var(--text-muted);
+        }
+
+        .btn-gold {
+            background-color: var(--black);
+            color: var(--gold);
+            padding: 0.8rem 2rem;
+            border: 2px solid var(--gold);
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            text-transform: uppercase;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+        }
+
+        .btn-gold:hover {
+            background-color: var(--gold);
+            color: var(--black);
+            transform: translateY(-2px);
+        }
+
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2rem;
+            color: var(--black);
+            margin-bottom: 2rem;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        .section-title::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--gold);
+            margin: 0.5rem auto 0 auto;
+        }
+
+        /* Catalog Categories */
+        .catalog-controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+        }
+
+        .cat-btn {
+            background-color: var(--bg-secondary);
+            color: var(--text-dark);
+            border: 1px solid var(--border-color);
+            padding: 0.5rem 1.2rem;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .cat-btn.active, .cat-btn:hover {
+            background-color: var(--black);
+            color: var(--gold);
+            border-color: var(--black);
+            font-weight: bold;
+        }
+
+        /* Product Grid */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .product-card {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 8px;
+            padding: 1rem;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.03);
+        }
+
+        .product-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 140px;
+            object-fit: cover;
+            border-radius: 5px;
+            margin-bottom: 1rem;
+        }
+
+        .product-name {
+            font-size: 1.1rem;
+            font-weight: 600;
+            color: var(--black);
+            margin-bottom: 0.3rem;
+        }
+
+        .product-category {
+            font-size: 0.8rem;
+            color: var(--gold-dark);
+            text-transform: uppercase;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+
+        .product-price {
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: var(--black);
+            margin-bottom: 1rem;
+        }
+
+        .add-to-cart-btn {
+            background-color: var(--black);
+            color: var(--gold);
+            border: 1px solid var(--black);
+            padding: 0.5rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .add-to-cart-btn:hover {
+            background-color: var(--gold);
+            color: var(--black);
+            border-color: var(--gold);
+        }
+
+        /* Cart Drawer / Modal */
+        .cart-modal {
+            position: fixed;
+            top: 0;
+            right: -100%;
+            width: 100%;
+            max-width: 420px;
+            height: 100%;
+            background-color: var(--bg-secondary);
+            box-shadow: -5px 0 25px rgba(0,0,0,0.15);
+            z-index: 1000;
+            transition: right 0.4s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cart-modal.open {
+            right: 0;
+        }
+
+        .cart-header {
+            padding: 1.5rem;
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: var(--black);
+            color: var(--gold);
+        }
+
+        .cart-header h2 {
+            font-size: 1.4rem;
+        }
+
+        .close-cart {
+            background: none;
+            border: none;
+            color: var(--gold);
+            font-size: 1.5rem;
+            cursor: pointer;
+        }
+
+        .cart-items {
+            flex: 1;
+            overflow-y: auto;
+            padding: 1.5rem;
+        }
+
+        .cart-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+            padding-bottom: 1rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .cart-item-info h4 {
+            font-size: 0.95rem;
+            color: var(--black);
+        }
+
+        .cart-item-info span {
+            color: var(--gold-dark);
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        .cart-controls {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .qty-btn {
+            background-color: #f1f5f9;
+            color: var(--black);
+            border: 1px solid var(--border-color);
+            width: 26px;
+            height: 26px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        .cart-footer {
+            padding: 1.5rem;
+            border-top: 1px solid var(--border-color);
+            background-color: var(--bg-primary);
+        }
+
+        .cart-total {
+            display: flex;
+            justify-content: space-between;
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+            color: var(--black);
+        }
+
+        .cart-total span:last-child {
+            color: var(--gold-dark);
+        }
+
+        .btn-whatsapp {
+            width: 100%;
+            background-color: #25D366;
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            text-transform: uppercase;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1eb956;
+        }
+
+        /* Overlay */
+        .overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.4);
+            display: none;
+            z-index: 999;
+        }
+
+        .overlay.active {
+            display: block;
+        }
+
+        /* About & Contact Section */
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .info-card {
+            background-color: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.03);
+        }
+
+        .info-card h3 {
+            color: var(--black);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            border-bottom: 2px solid var(--gold);
+            padding-bottom: 0.5rem;
+        }
+
+        .info-card h3 i {
+            color: var(--gold-dark);
+        }
+
+        footer {
+            text-align: center;
+            padding: 2rem;
+            background-color: var(--black);
+            border-top: 2px solid var(--gold);
+            margin-top: 4rem;
+            color: #ffffff;
+        }
+
+        @media (max-width: 900px) {
+            .nav-container {
+                flex-direction: column;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Header -->
+    <header>
+        <div class="nav-container">
+            <div class="logo">
+                <i class="fas fa-box-open"></i> El Arca
+            </div>
+            
+            <!-- Floating Pill Navigation Effect -->
+            <div class="pill-nav-wrapper">
+                <div class="nav-indicator" id="navIndicator"></div>
+                <ul class="pill-nav" id="pillNav">
+                    <li class="active"><a href="#inicio"><i class="fas fa-home"></i> Inicio</a></li>
+                    <li><a href="#catalogo"><i class="fas fa-store"></i> Catálogo</a></li>
+                    <li><a href="#nosotros"><i class="fas fa-users"></i> Quiénes Somos</a></li>
+                    <li><a href="#contacto"><i class="fas fa-map-marker-alt"></i> Contacto</a></li>
+                </ul>
+            </div>
+
+            <button class="cart-icon-btn" onclick="toggleCart()">
+                <i class="fas fa-shopping-cart"></i>
+                <span class="cart-badge" id="cart-count">0</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section class="hero" id="inicio">
+        <h1>Bodega <span>El Arca</span></h1>
+        <p>Tu bodega de confianza. Haz tu pedido en línea, selecciónalo y retíralo sin hacer filas.</p>
+        <a href="#catalogo" class="btn-gold">Ver Productos</a>
+    </section>
+
+    <!-- Main Container -->
+    <div class="container">
+        
+        <!-- Catalog Section -->
+        <section id="catalogo">
+            <h2 class="section-title">Nuestros Productos</h2>
+            
+            <div class="catalog-controls">
+                <button class="cat-btn active" onclick="filterCategory('todos')">Todos</button>
+                <button class="cat-btn" onclick="filterCategory('verduras')">Verduras</button>
+                <button class="cat-btn" onclick="filterCategory('bebidas')">Bebidas</button>
+                <button class="cat-btn" onclick="filterCategory('charcuteria')">Quesos y Charcutería</button>
+                <button class="cat-btn" onclick="filterCategory('panaderia')">Panadería</button>
+                <button class="cat-btn" onclick="filterCategory('aseo-personal')">Aseo Personal</button>
+                <button class="cat-btn" onclick="filterCategory('aseo-hogar')">Aseo Hogar</button>
+                <button class="cat-btn" onclick="filterCategory('papeleria')">Papelería</button>
+                <button class="cat-btn" onclick="filterCategory('despensa')">Despensa y Salsas</button>
+            </div>
+
+            <div class="products-grid" id="products-container">
+                <!-- Products dynamically inserted via JavaScript -->
+            </div>
+        </section>
+
+        <!-- About & Contact Section -->
+        <div class="info-grid">
+            <section class="info-card" id="nosotros">
+                <h3><i class="fas fa-store"></i> Quiénes Somos</h3>
+                <p>En <strong>Bodega El Arca</strong> nos dedicamos a ofrecerte la mejor variedad en víveres, charcutería, productos frescos y artículos para el hogar. Queremos facilitarte el día a día con un servicio rápido y cercano.</p>
+            </section>
+
+            <section class="info-card" id="contacto">
+                <h3><i class="fas fa-map-marker-alt"></i> Ubicación y Contacto</h3>
+                <p><strong>Dirección:</strong> Av. Principal del Barrio, cerca de tu casa.</p>
+                <p><strong>Teléfono / WhatsApp:</strong> +58 412 0000000</p>
+                <p><strong>Horario:</strong> Lunes a Sábado de 7:30 AM a 8:00 PM</p>
+            </section>
+        </div>
+    </div>
+
+    <!-- Cart Drawer -->
+    <div class="overlay" id="overlay" onclick="toggleCart()"></div>
+    <div class="cart-modal" id="cart-modal">
+        <div class="cart-header">
+            <h2>Tu Pedido</h2>
+            <button class="close-cart" onclick="toggleCart()">&times;</button>
+        </div>
+        <div class="cart-items" id="cart-items">
+            <!-- Items added dynamically -->
+        </div>
+        <div class="cart-footer">
+            <div class="cart-total">
+                <span>Total Estimado:</span>
+                <span id="cart-total-price">$0.00</span>
+            </div>
+            <button class="btn-whatsapp" onclick="sendWhatsAppOrder()">
+                <i class="fab fa-whatsapp"></i> Finalizar Pedido por WhatsApp
+            </button>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Bodega El Arca - Todos los derechos reservados.</p>
+    </footer>
+
+    <script>
+        // Data Base de Productos
+        const products = [
+            { id: 1, name: 'Tomate Fresco (Kg)', category: 'verduras', price: 2.50, img: 'https://images.unsplash.com/photo-1592924357228-91a4daadcfea?auto=format&fit=crop&w=300&q=80' },
+            { id: 2, name: 'Papas (Kg)', category: 'verduras', price: 1.80, img: 'https://images.unsplash.com/photo-1518977676601-b53f82aba655?auto=format&fit=crop&w=300&q=80' },
+            { id: 3, name: 'Refresco Coca-Cola 1.5L', category: 'bebidas', price: 2.00, img: 'https://images.unsplash.com/photo-1622483767028-3f66f32aef97?auto=format&fit=crop&w=300&q=80' },
+            { id: 4, name: 'Jugo Natural Naranja', category: 'bebidas', price: 1.50, img: 'https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=300&q=80' },
+            { id: 5, name: 'Queso Blanco Duro (Kg)', category: 'charcuteria', price: 6.50, img: 'https://images.unsplash.com/photo-1486297678162-eb2a19b0a32d?auto=format&fit=crop&w=300&q=80' },
+            { id: 6, name: 'Salchichas Especiales (Paq)', category: 'charcuteria', price: 3.20, img: 'https://images.unsplash.com/photo-1541832676-9b763b0239ab?auto=format&fit=crop&w=300&q=80' },
+            { id: 7, name: 'Pan Canilla (Unidad)', category: 'panaderia', price: 0.50, img: 'https://images.unsplash.com/photo-1509440159596-0249088772ff?auto=format&fit=crop&w=300&q=80' },
+            { id: 8, name: 'Pan Campestre', category: 'panaderia', price: 1.80, img: 'https://images.unsplash.com/photo-1549931319-a545dcf3bc73?auto=format&fit=crop&w=300&q=80' },
+            { id: 9, name: 'Jabón de Baño', category: 'aseo-personal', price: 1.20, img: 'https://images.unsplash.com/photo-1607006482602-76ca0fd2f47b?auto=format&fit=crop&w=300&q=80' },
+            { id: 10, name: 'Detergente Líquido 1L', category: 'aseo-hogar', price: 3.50, img: 'https://images.unsplash.com/photo-1585842378054-ee2e52f94ba2?auto=format&fit=crop&w=300&q=80' },
+            { id: 11, name: 'Cuaderno Engrapado', category: 'papeleria', price: 1.00, img: 'https://images.unsplash.com/photo-1544816155-12df9643f363?auto=format&fit=crop&w=300&q=80' },
+            { id: 12, name: 'Salsa de Tomate Tomato Sauce', category: 'despensa', price: 1.40, img: 'https://images.unsplash.com/photo-1528751014936-863e6e7a319c?auto=format&fit=crop&w=300&q=80' }
+        ];
+
+        let cart = [];
+        const whatsappNumber = "584120000000";
+
+        // Sliding Pill Nav Logic
+        const pillItems = document.querySelectorAll('#pillNav li');
+        const indicator = document.getElementById('navIndicator');
+
+        function updateIndicator(element) {
+            indicator.style.width = `${element.offsetWidth}px`;
+            indicator.style.left = `${element.offsetLeft}px`;
+        }
+
+        const activeLi = document.querySelector('#pillNav li.active');
+        if (activeLi) {
+            updateIndicator(activeLi);
+        }
+
+        pillItems.forEach((li) => {
+            li.addEventListener('click', () => {
+                pillItems.forEach(el => el.classList.remove('active'));
+                li.classList.add('active');
+                updateIndicator(li);
+            });
+        });
+
+        function renderProducts(categoryFilter = 'todos') {
+            const container = document.getElementById('products-container');
+            container.innerHTML = '';
+
+            const filtered = categoryFilter === 'todos' 
+                ? products 
+                : products.filter(p => p.category === categoryFilter);
+
+            filtered.forEach(p => {
+                const card = document.createElement('div');
+                card.className = 'product-card';
+                card.innerHTML = `
+                    <img src="${p.img}" alt="${p.name}" class="product-img">
+                    <div class="product-category">${p.category}</div>
+                    <div class="product-name">${p.name}</div>
+                    <div class="product-price">$${p.price.toFixed(2)}</div>
+                    <button class="add-to-cart-btn" onclick="addToCart(${p.id})">
+                        <i class="fas fa-plus"></i> Agregar
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function filterCategory(cat) {
+            document.querySelectorAll('.cat-btn').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            renderProducts(cat);
+        }
+
+        function addToCart(productId) {
+            const product = products.find(p => p.id === productId);
+            const cartItem = cart.find(item => item.id === productId);
+
+            if (cartItem) {
+                cartItem.qty++;
+            } else {
+                cart.push({ ...product, qty: 1 });
+            }
+            updateCart();
+        }
+
+        function changeQty(productId, change) {
+            const cartItem = cart.find(item => item.id === productId);
+            if (cartItem) {
+                cartItem.qty += change;
+                if (cartItem.qty <= 0) {
+                    cart = cart.filter(item => item.id !== productId);
+                }
+            }
+            updateCart();
+        }
+
+        function updateCart() {
+            const cartContainer = document.getElementById('cart-items');
+            const cartCount = document.getElementById('cart-count');
+            const cartTotal = document.getElementById('cart-total-price');
+
+            cartContainer.innerHTML = '';
+            let total = 0;
+            let count = 0;
+
+            if (cart.length === 0) {
+                cartContainer.innerHTML = '<p style="text-align:center; color: var(--text-muted);">Tu carrito está vacío.</p>';
+            } else {
+                cart.forEach(item => {
+                    total += item.price * item.qty;
+                    count += item.qty;
+
+                    const itemElement = document.createElement('div');
+                    itemElement.className = 'cart-item';
+                    itemElement.innerHTML = `
+                        <div class="cart-item-info">
+                            <h4>${item.name}</h4>
+                            <span>$${(item.price * item.qty).toFixed(2)}</span>
+                        </div>
+                        <div class="cart-controls">
+                            <button class="qty-btn" onclick="changeQty(${item.id}, -1)">-</button>
+                            <span>${item.qty}</span>
+                            <button class="qty-btn" onclick="changeQty(${item.id}, 1)">+</button>
+                        </div>
+                    `;
+                    cartContainer.appendChild(itemElement);
+                });
+            }
+
+            cartCount.innerText = count;
+            cartTotal.innerText = `$${total.toFixed(2)}`;
+        }
+
+        function toggleCart() {
+            document.getElementById('cart-modal').classList.toggle('open');
+            document.getElementById('overlay').classList.toggle('active');
+        }
+
+        function sendWhatsAppOrder() {
+            if (cart.length === 0) {
+                alert("Tu carrito está vacío.");
+                return;
+            }
+
+            let message = "🛒 *NUEVO PEDIDO - BODEGA EL ARCA*\n\n";
+            let total = 0;
+
+            cart.forEach(item => {
+                const subtotal = item.price * item.qty;
+                total += subtotal;
+                message += `▪ *${item.qty}x* ${item.name} - $${subtotal.toFixed(2)}\n`;
+            });
+
+            message += `\n💵 *TOTAL ESTIMADO:* $${total.toFixed(2)}\n`;
+            message += `\n📌 _Paso a retirar el pedido en la bodega sin hacer fila._`;
+
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://wa.me/${whatsappNumber}?text=${encodedMessage}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Inicializar catálogo
+        renderProducts();
+    </script>
+</body>
+</html>
