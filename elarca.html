@@ -1,0 +1,790 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>El Arca | Bodega</title>
+<style>
+:root {
+  --gold: #c49a36;
+  --gold-dark: #a77c20;
+  --black: #202020;
+  --gray: #707070;
+  --light: #f6f6f6;
+  --border: #e9e9e9;
+  --white: #ffffff;
+  --green: #16834b;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  font-family: Arial, Helvetica, sans-serif;
+  background: #fff;
+  color: var(--black);
+}
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+header {
+  background: white;
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+.nav {
+  max-width: 1200px;
+  margin: auto;
+  padding: 17px 22px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.logo {
+  font-size: 25px;
+  font-weight: 900;
+  letter-spacing: 1px;
+}
+.logo span { color: var(--gold); }
+.nav-actions { display: flex; gap: 10px; align-items: center; }
+.btn {
+  border: none;
+  border-radius: 8px;
+  padding: 11px 17px;
+  font-weight: 700;
+}
+.btn-gold { background: var(--gold); color: #171717; }
+.btn-gold:hover { background: #d4ad52; }
+.btn-dark { background: var(--black); color: white; }
+.btn-outline { background: white; border: 1px solid var(--border); color: var(--black); }
+.hero {
+  background: #fafafa;
+  border-bottom: 1px solid var(--border);
+  padding: 65px 22px;
+}
+.hero-inner {
+  max-width: 1200px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 30px;
+}
+.hero-copy { max-width: 620px; }
+.eyebrow {
+  color: var(--gold-dark);
+  font-weight: 800;
+  text-transform: uppercase;
+  font-size: 12px;
+  letter-spacing: 2px;
+}
+.hero h1 {
+  font-size: clamp(34px, 5vw, 58px);
+  line-height: 1.08;
+  margin: 15px 0;
+}
+.hero h1 span { color: var(--gold-dark); }
+.hero p { color: var(--gray); line-height: 1.7; max-width: 520px; }
+.hero-actions { display: flex; gap: 12px; margin-top: 24px; flex-wrap: wrap; }
+.hero-mark {
+  width: 210px;
+  height: 210px;
+  border: 2px solid #ead9ad;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--gold);
+  font-size: 75px;
+  font-weight: 900;
+  flex-shrink: 0;
+}
+main { max-width: 1200px; margin: auto; padding: 42px 22px 70px; }
+.section-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 15px;
+  margin-bottom: 22px;
+}
+.section-heading h2 { font-size: 28px; }
+.section-heading p { color: var(--gray); margin-top: 7px; }
+.search-row { display: flex; gap: 10px; margin-bottom: 18px; }
+.search-row input {
+  width: 100%;
+  padding: 13px 15px;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  outline: none;
+}
+.search-row input:focus { border-color: var(--gold); }
+.categories {
+  display: flex;
+  gap: 9px;
+  overflow-x: auto;
+  padding: 3px 0 17px;
+  margin-bottom: 10px;
+}
+.category {
+  white-space: nowrap;
+  border: 1px solid var(--border);
+  background: white;
+  padding: 9px 14px;
+  border-radius: 30px;
+  color: #555;
+}
+.category.active, .category:hover {
+  background: var(--gold);
+  border-color: var(--gold);
+  color: #171717;
+}
+.products {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+}
+.product {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  overflow: hidden;
+  background: white;
+  transition: transform .2s, box-shadow .2s;
+}
+.product:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 25px #0000000c;
+}
+.product-image {
+  height: 185px;
+  background: #f7f7f7;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+.product-image img { width: 100%; height: 100%; object-fit: contain; }
+.no-image { color: #aaa; font-size: 13px; }
+.product-info { padding: 15px; }
+.product-category {
+  color: var(--gold-dark);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+.product h3 { margin: 8px 0; font-size: 16px; }
+.product-price { font-size: 19px; font-weight: 800; margin: 10px 0; }
+.product-stock { color: var(--gray); font-size: 12px; margin-bottom: 12px; }
+.product .btn { width: 100%; }
+.empty { padding: 35px; text-align: center; color: var(--gray); grid-column: 1/-1; }
+.info-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
+  margin-top: 55px;
+}
+.info-card {
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 22px;
+}
+.info-card .symbol { color: var(--gold-dark); font-size: 25px; }
+.info-card h3 { margin: 12px 0 7px; }
+.info-card p { color: var(--gray); font-size: 14px; line-height: 1.6; }
+footer {
+  border-top: 1px solid var(--border);
+  padding: 28px 22px;
+  text-align: center;
+  color: var(--gray);
+  font-size: 13px;
+}
+footer strong { color: var(--gold-dark); }
+.cart-fab {
+  position: fixed;
+  right: 22px;
+  bottom: 22px;
+  z-index: 20;
+  border: none;
+  border-radius: 50px;
+  background: var(--black);
+  color: white;
+  padding: 15px 20px;
+  box-shadow: 0 5px 20px #0003;
+}
+.cart-count {
+  display: inline-grid;
+  place-items: center;
+  background: var(--gold);
+  color: #111;
+  width: 23px;
+  height: 23px;
+  border-radius: 50%;
+  margin-left: 7px;
+  font-weight: bold;
+}
+.overlay {
+  position: fixed;
+  inset: 0;
+  background: #0007;
+  z-index: 30;
+  display: none;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+.overlay.show { display: flex; }
+.modal {
+  background: white;
+  width: 100%;
+  max-width: 560px;
+  max-height: 90vh;
+  overflow-y: auto;
+  border-radius: 15px;
+  padding: 24px;
+}
+.modal-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+.close {
+  background: #f2f2f2;
+  border: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  font-size: 20px;
+}
+.cart-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+.cart-line small { display: block; color: var(--gray); margin-top: 5px; }
+.quantity { display: flex; align-items: center; gap: 8px; }
+.quantity button {
+  width: 28px; height: 28px;
+  border: 1px solid var(--border);
+  background: white; border-radius: 6px;
+}
+.total {
+  display: flex;
+  justify-content: space-between;
+  font-size: 19px;
+  font-weight: 800;
+  padding: 18px 0;
+}
+.field { margin-bottom: 14px; }
+.field label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+.field input, .field select, .field textarea {
+  width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+  background: white;
+  outline: none;
+}
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
+.full { width: 100%; }
+.admin-wrap { max-width: 1100px; margin: auto; }
+.admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
+.admin-tabs button {
+  padding: 10px 13px;
+  background: #f5f5f5;
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+.admin-tabs button.active { background: var(--gold); border-color: var(--gold); }
+.admin-section { display: none; }
+.admin-section.active { display: block; }
+.admin-list { display: grid; gap: 10px; }
+.admin-item {
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 13px;
+  display: grid;
+  grid-template-columns: 1fr 110px 100px;
+  gap: 10px;
+  align-items: center;
+}
+.admin-item input {
+  min-width: 0;
+  width: 100%;
+  padding: 9px;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+}
+.admin-note {
+  color: var(--gray);
+  font-size: 13px;
+  line-height: 1.6;
+  margin-bottom: 15px;
+}
+.admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
+.admin-actions button { padding: 10px 14px; }
+.admin-title { margin-bottom: 16px; }
+@media(max-width:850px) {
+  .products { grid-template-columns: repeat(3, minmax(0,1fr)); }
+  .hero-mark { width: 155px; height: 155px; font-size: 55px; }
+}
+@media(max-width:600px) {
+  .nav { padding: 14px; }
+  .logo { font-size: 21px; }
+  .nav-actions .btn { padding: 9px 11px; font-size: 12px; }
+  .hero { padding: 43px 18px; }
+  .hero-inner { display: block; }
+  .hero-mark { display: none; }
+  main { padding: 32px 15px 60px; }
+  .products { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 11px; }
+  .product-image { height: 145px; }
+  .product-info { padding: 11px; }
+  .product h3 { font-size: 14px; }
+  .product-price { font-size: 16px; }
+  .product .btn { padding: 9px 5px; font-size: 12px; }
+  .info-grid { grid-template-columns: 1fr; margin-top: 38px; }
+  .section-heading { align-items: start; flex-direction: column; }
+  .admin-item { grid-template-columns: 1fr 1fr; }
+  .admin-item strong { grid-column: 1/-1; }
+}
+</style>
+</head>
+
+<body>
+<header>
+  <nav class="nav">
+    <div class="logo">EL <span>ARCA</span></div>
+    <div class="nav-actions">
+      <button class="btn btn-outline" onclick="openCart()">🛒 Carrito</button>
+      <button class="btn btn-gold" onclick="openAdmin()">Administrar</button>
+    </div>
+  </nav>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-copy">
+      <div class="eyebrow">Tu bodega de confianza</div>
+      <h1>Todo lo que necesitas, <span>más cerca de ti.</span></h1>
+      <p>Encuentra tus productos favoritos, consulta nuestro catálogo y realiza tus pedidos de manera fácil y rápida.</p>
+      <div class="hero-actions">
+        <button class="btn btn-gold" onclick="document.getElementById('catalogo').scrollIntoView({behavior:'smooth'})">Ver catálogo</button>
+        <button class="btn btn-outline" onclick="contactWhatsApp()">Contactar por WhatsApp</button>
+      </div>
+    </div>
+    <div class="hero-mark">A</div>
+  </div>
+</section>
+
+<main>
+  <section id="catalogo">
+    <div class="section-heading">
+      <div>
+        <h2>Nuestros productos</h2>
+        <p>Explora nuestro catálogo y encuentra lo que buscas.</p>
+      </div>
+    </div>
+
+    <div class="search-row">
+      <input id="search" type="search" placeholder="Buscar productos..." oninput="renderProducts()">
+    </div>
+    <div class="categories" id="categories"></div>
+    <div class="products" id="products"></div>
+  </section>
+
+  <section class="info-grid">
+    <div class="info-card">
+      <div class="symbol">✦</div>
+      <h3>Compra sencilla</h3>
+      <p>Elige tus productos y envía tu pedido directamente por WhatsApp.</p>
+    </div>
+    <div class="info-card">
+      <div class="symbol">⌖</div>
+      <h3>Recoge en tienda</h3>
+      <p>Realiza tu pedido y coordina la recogida en nuestro establecimiento.</p>
+    </div>
+    <div class="info-card">
+      <div class="symbol">♡</div>
+      <h3>Atención cercana</h3>
+      <p>Estamos aquí para ayudarte con tus compras y consultas.</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <strong>EL ARCA</strong> · Tu bodega de confianza<br>
+  <span id="footer-address">Dirección por configurar</span>
+  <div id="footer-hours" style="margin-top:7px">Horario por configurar</div>
+</footer>
+
+<button class="cart-fab" onclick="openCart()">🛒 Mi carrito <span class="cart-count" id="cart-count">0</span></button>
+
+<!-- CARRITO -->
+<div class="overlay" id="cart-overlay" onclick="overlayClose(event,'cart-overlay')">
+  <div class="modal">
+    <div class="modal-head">
+      <h2>Tu carrito</h2>
+      <button class="close" onclick="closeModal('cart-overlay')">×</button>
+    </div>
+    <div id="cart-items"></div>
+    <div class="total"><span>Total</span><span id="cart-total">Consultar</span></div>
+    <div id="checkout-fields">
+      <div class="field">
+        <label>Tu nombre</label>
+        <input id="customer-name" placeholder="Escribe tu nombre">
+      </div>
+      <div class="field">
+        <label>Forma de pago</label>
+        <select id="payment">
+          <option>Efectivo</option>
+          <option>Transferencia bancaria</option>
+          <option>Pago móvil</option>
+          <option>Tarjeta de débito/crédito</option>
+        </select>
+      </div>
+      <div class="field">
+        <label>Observaciones (opcional)</label>
+        <textarea id="order-notes" rows="2" placeholder="¿Alguna indicación para tu pedido?"></textarea>
+      </div>
+      <button class="btn btn-gold full" onclick="sendOrder()">Enviar pedido por WhatsApp</button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMINISTRACIÓN -->
+<div class="overlay" id="admin-overlay" onclick="overlayClose(event,'admin-overlay')">
+  <div class="modal" style="max-width:850px">
+    <div class="modal-head">
+      <h2>Panel administrativo</h2>
+      <button class="close" onclick="closeModal('admin-overlay')">×</button>
+    </div>
+    <div id="admin-login">
+      <p class="admin-note">Introduce tu PIN para acceder a la administración.</p>
+      <div class="field">
+        <label>PIN de administrador</label>
+        <input id="admin-pin" type="password" placeholder="PIN">
+      </div>
+      <button class="btn btn-gold full" onclick="loginAdmin()">Entrar al panel</button>
+      <p id="login-error" style="color:#c33;margin-top:10px"></p>
+    </div>
+
+    <div id="admin-content" style="display:none">
+      <div class="admin-tabs">
+        <button class="active" onclick="showAdminTab('inventory',this)">Inventario</button>
+        <button onclick="showAdminTab('settings',this)">Datos del negocio</button>
+        <button onclick="showAdminTab('security',this)">Seguridad</button>
+      </div>
+
+      <div class="admin-section active" id="tab-inventory">
+        <h3 class="admin-title">Productos e inventario</h3>
+        <p class="admin-note">Modifica el precio de venta y las unidades disponibles. Usa 0 si el producto no tiene existencias.</p>
+        <div class="admin-list" id="admin-products"></div>
+        <div class="admin-actions">
+          <button class="btn btn-gold" onclick="saveInventory()">Guardar inventario</button>
+        </div>
+      </div>
+
+      <div class="admin-section" id="tab-settings">
+        <h3 class="admin-title">Información del negocio</h3>
+        <div class="field">
+          <label>Nombre del negocio</label>
+          <input id="setting-name">
+        </div>
+        <div class="field">
+          <label>Número de WhatsApp (con código de país, solo números)</label>
+          <input id="setting-whatsapp" placeholder="Ejemplo: 584121234567">
+        </div>
+        <div class="field">
+          <label>Dirección</label>
+          <input id="setting-address">
+        </div>
+        <div class="field">
+          <label>Horario de atención</label>
+          <input id="setting-hours">
+        </div>
+        <div class="field">
+          <label>Enlace de Google Maps (opcional)</label>
+          <input id="setting-maps" placeholder="https://maps.google.com/...">
+        </div>
+        <button class="btn btn-gold full" onclick="saveSettings()">Guardar información</button>
+      </div>
+
+      <div class="admin-section" id="tab-security">
+        <h3 class="admin-title">Cambiar PIN</h3>
+        <p class="admin-note">El PIN inicial es 1234. Cámbialo por uno propio.</p>
+        <div class="field">
+          <label>PIN actual</label>
+          <input id="old-pin" type="password">
+        </div>
+        <div class="field">
+          <label>Nuevo PIN</label>
+          <input id="new-pin" type="password">
+        </div>
+        <button class="btn btn-gold full" onclick="changePin()">Actualizar PIN</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+const defaultProducts = [
+  {id:1,name:"Coca-Cola",category:"Bebidas y refrescos",image:"assets/coca-cola.jpg",price:null,stock:0},
+  {id:2,name:"Colgate",category:"Higiene personal",image:"assets/colgate.jpg",price:null,stock:0},
+  {id:3,name:"Doritos",category:"Snacks y golosinas",image:"assets/doritos.jpg",price:null,stock:0},
+  {id:4,name:"Harina P.A.N.",category:"Víveres y alimentos",image:"assets/harina-pan.jpg",price:null,stock:0},
+  {id:5,name:"Hojas de examen",category:"Productos de uso diario",image:"assets/hojas-examen.jpg",price:null,stock:0},
+  {id:6,name:"Mandarinas",category:"Frutas y verduras",image:"assets/mandarina.jpg",price:null,stock:0},
+  {id:7,name:"Queso mozzarella",category:"Lácteos",image:"assets/queso-mozzarella.jpg",price:null,stock:0},
+  {id:8,name:"Salchichas",category:"Víveres y alimentos",image:"assets/salchichas.jpg",price:null,stock:0},
+  {id:9,name:"Helados Tío Rico",category:"Lácteos",image:"assets/tio-rico.jpeg",price:null,stock:0},
+  {id:10,name:"Jeringa desechable",category:"Productos de uso diario",image:"assets/jeringa.jpg",price:null,stock:0}
+];
+
+const categories = [
+  "Todos","Bebidas y refrescos","Snacks y golosinas","Productos de limpieza",
+  "Víveres y alimentos","Productos de uso diario","Frutas y verduras",
+  "Cigarrillos","Higiene personal","Lácteos","Panadería"
+];
+
+function load(key,fallback) {
+  try {
+    const value = localStorage.getItem(key);
+    return value ? JSON.parse(value) : fallback;
+  } catch { return fallback; }
+}
+let products = load("arca_products",defaultProducts);
+let settings = load("arca_settings",{
+  name:"El Arca",whatsapp:"",address:"Dirección por configurar",
+  hours:"Horario por configurar",maps:"",pin:"1234"
+});
+let cart = [];
+let activeCategory = "Todos";
+
+function money(value) {
+  return new Intl.NumberFormat("es-VE",{style:"currency",currency:"USD"}).format(value);
+}
+function saveData() {
+  localStorage.setItem("arca_products",JSON.stringify(products));
+  localStorage.setItem("arca_settings",JSON.stringify(settings));
+}
+function renderCategories() {
+  document.getElementById("categories").innerHTML = categories.map(c =>
+    `<button class="category ${c===activeCategory?"active":""}" onclick="selectCategory('${c.replace(/'/g,"\\'")}')">${c}</button>`
+  ).join("");
+}
+function selectCategory(category) {
+  activeCategory = category;
+  renderCategories();
+  renderProducts();
+}
+function renderProducts() {
+  const search = document.getElementById("search").value.toLowerCase().trim();
+  const list = products.filter(p =>
+    (activeCategory==="Todos" || p.category===activeCategory) &&
+    p.name.toLowerCase().includes(search)
+  );
+  const container = document.getElementById("products");
+  if (!list.length) {
+    container.innerHTML = '<div class="empty">No encontramos productos en esta categoría.</div>';
+    return;
+  }
+  container.innerHTML = list.map(p => `
+    <article class="product">
+      <div class="product-image">
+        <img src="${p.image}" alt="${p.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='block'">
+        <span class="no-image" style="display:none">Imagen no disponible</span>
+      </div>
+      <div class="product-info">
+        <div class="product-category">${p.category}</div>
+        <h3>${p.name}</h3>
+        <div class="product-price">${p.price===null ? "Precio por consultar" : money(p.price)}</div>
+        <div class="product-stock">${p.stock>0 ? "Disponible" : "Consultar disponibilidad"}</div>
+        <button class="btn btn-gold" onclick="addToCart(${p.id})">Agregar al carrito</button>
+      </div>
+    </article>
+  `).join("");
+}
+function addToCart(id) {
+  const product = products.find(p=>p.id===id);
+  if (!product) return;
+  const found = cart.find(item=>item.id===id);
+  if (found) found.quantity++;
+  else cart.push({id,quantity:1});
+  updateCartCount();
+}
+function updateCartCount() {
+  document.getElementById("cart-count").textContent =
+    cart.reduce((sum,item)=>sum+item.quantity,0);
+}
+function openCart() {
+  renderCart();
+  document.getElementById("cart-overlay").classList.add("show");
+}
+function renderCart() {
+  const container = document.getElementById("cart-items");
+  if (!cart.length) {
+    container.innerHTML = '<p class="empty">Tu carrito está vacío.</p>';
+    document.getElementById("cart-total").textContent = "—";
+    return;
+  }
+  container.innerHTML = cart.map(item => {
+    const p = products.find(product=>product.id===item.id);
+    if (!p) return "";
+    return `
+      <div class="cart-line">
+        <div><strong>${p.name}</strong><small>${p.price===null?"Precio por consultar":money(p.price)}</small></div>
+        <div class="quantity">
+          <button onclick="changeQuantity(${p.id},-1)">−</button>
+          <strong>${item.quantity}</strong>
+          <button onclick="changeQuantity(${p.id},1)">+</button>
+        </div>
+      </div>`;
+  }).join("");
+  const total = cart.reduce((sum,item)=>{
+    const p=products.find(product=>product.id===item.id);
+    return sum+(p && p.price!==null ? p.price*item.quantity : 0);
+  },0);
+  const hasUnknown = cart.some(item=>products.find(p=>p.id===item.id)?.price===null);
+  document.getElementById("cart-total").textContent = hasUnknown ? "Por confirmar" : money(total);
+}
+function changeQuantity(id,change) {
+  const item=cart.find(i=>i.id===id);
+  if (!item) return;
+  item.quantity+=change;
+  if (item.quantity<=0) cart=cart.filter(i=>i.id!==id);
+  updateCartCount();
+  renderCart();
+}
+function closeModal(id) {
+  document.getElementById(id).classList.remove("show");
+}
+function overlayClose(event,id) {
+  if (event.target.id===id) closeModal(id);
+}
+function contactWhatsApp() {
+  if (!settings.whatsapp) {
+    alert("El número de WhatsApp todavía no está configurado en el panel administrativo.");
+    return;
+  }
+  window.open("https://wa.me/"+settings.whatsapp,"_blank");
+}
+function sendOrder() {
+  if (!cart.length) { alert("Agrega productos al carrito primero."); return; }
+  if (!settings.whatsapp) {
+    alert("Configura primero el número de WhatsApp en el panel administrativo.");
+    return;
+  }
+  const name=document.getElementById("customer-name").value.trim();
+  if (!name) { alert("Escribe tu nombre para continuar."); return; }
+  const payment=document.getElementById("payment").value;
+  const notes=document.getElementById("order-notes").value.trim();
+  let total=0, hasUnknown=false;
+  let lines=cart.map(item=>{
+    const p=products.find(product=>product.id===item.id);
+    if (p.price===null) hasUnknown=true;
+    else total+=p.price*item.quantity;
+    return `• ${p.name} x${item.quantity} — ${p.price===null?"Precio por confirmar":money(p.price)}`;
+  });
+  let message=`Hola, soy ${name}. Quiero realizar este pedido en ${settings.name}:\n\n${lines.join("\n")}\n\nTotal: ${hasUnknown?"Por confirmar":money(total)}\nForma de pago: ${payment}\nModalidad: Recoger en tienda`;
+  if (notes) message+=`\nObservaciones: ${notes}`;
+  window.open("https://wa.me/"+settings.whatsapp+"?text="+encodeURIComponent(message),"_blank");
+}
+function openAdmin() {
+  document.getElementById("admin-login").style.display="block";
+  document.getElementById("admin-content").style.display="none";
+  document.getElementById("admin-pin").value="";
+  document.getElementById("login-error").textContent="";
+  document.getElementById("admin-overlay").classList.add("show");
+}
+function loginAdmin() {
+  const pin=document.getElementById("admin-pin").value;
+  if (pin!==settings.pin) {
+    document.getElementById("login-error").textContent="PIN incorrecto. Inténtalo nuevamente.";
+    return;
+  }
+  document.getElementById("admin-login").style.display="none";
+  document.getElementById("admin-content").style.display="block";
+  renderAdminProducts();
+  loadSettingsForm();
+}
+function renderAdminProducts() {
+  document.getElementById("admin-products").innerHTML=products.map(p=>`
+    <div class="admin-item">
+      <strong>${p.name}</strong>
+      <div>
+        <label style="font-size:11px">Precio</label>
+        <input type="number" min="0" step="0.01" placeholder="Precio" id="price-${p.id}" value="${p.price===null?"":p.price}">
+      </div>
+      <div>
+        <label style="font-size:11px">Stock</label>
+        <input type="number" min="0" step="1" id="stock-${p.id}" value="${p.stock}">
+      </div>
+    </div>
+  `).join("");
+}
+function saveInventory() {
+  products=products.map(p=>{
+    const priceValue=document.getElementById("price-"+p.id).value;
+    const stockValue=document.getElementById("stock-"+p.id).value;
+    return {
+      ...p,
+      price:priceValue===""?null:Math.max(0,Number(priceValue)),
+      stock:Math.max(0,Math.floor(Number(stockValue)||0))
+    };
+  });
+  saveData();
+  renderProducts();
+  alert("Inventario guardado correctamente en este navegador.");
+}
+function showAdminTab(tab,button) {
+  document.querySelectorAll(".admin-tabs button").forEach(b=>b.classList.remove("active"));
+  button.classList.add("active");
+  document.querySelectorAll(".admin-section").forEach(s=>s.classList.remove("active"));
+  document.getElementById("tab-"+tab).classList.add("active");
+}
+function loadSettingsForm() {
+  document.getElementById("setting-name").value=settings.name;
+  document.getElementById("setting-whatsapp").value=settings.whatsapp;
+  document.getElementById("setting-address").value=settings.address;
+  document.getElementById("setting-hours").value=settings.hours;
+  document.getElementById("setting-maps").value=settings.maps;
+}
+function saveSettings() {
+  settings.name=document.getElementById("setting-name").value.trim()||"El Arca";
+  settings.whatsapp=document.getElementById("setting-whatsapp").value.replace(/\D/g,"");
+  settings.address=document.getElementById("setting-address").value.trim();
+  settings.hours=document.getElementById("setting-hours").value.trim();
+  settings.maps=document.getElementById("setting-maps").value.trim();
+  saveData();
+  updateBusinessInfo();
+  alert("Información del negocio guardada.");
+}
+function updateBusinessInfo() {
+  document.title=settings.name+" | Bodega";
+  document.querySelector(".logo").innerHTML=settings.name.toUpperCase().replace(" "," <span>")+"</span>";
+  document.getElementById("footer-address").textContent=settings.address;
+  document.getElementById("footer-hours").textContent=settings.hours;
+}
+function changePin() {
+  const oldPin=document.getElementById("old-pin").value;
+  const newPin=document.getElementById("new-pin").value;
+  if (oldPin!==settings.pin) { alert("El PIN actual es incorrecto."); return; }
+  if (newPin.length<4) { alert("El nuevo PIN debe tener al menos 4 caracteres."); return; }
+  settings.pin=newPin;
+  saveData();
+  document.getElementById("old-pin").value="";
+  document.getElementById("new-pin").value="";
+  alert("PIN actualizado.");
+}
+renderCategories();
+renderProducts();
+updateCartCount();
+updateBusinessInfo();
+</script>
+</body>
+</html>
