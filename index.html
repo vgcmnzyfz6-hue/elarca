@@ -292,43 +292,6 @@ footer strong { color: var(--gold-dark); }
 }
 .field input:focus, .field select:focus, .field textarea:focus { border-color: var(--gold); }
 .full { width: 100%; }
-.admin-wrap { max-width: 1100px; margin: auto; }
-.admin-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px; }
-.admin-tabs button {
-  padding: 10px 13px;
-  background: #f5f5f5;
-  border: 1px solid var(--border);
-  border-radius: 7px;
-}
-.admin-tabs button.active { background: var(--gold); border-color: var(--gold); }
-.admin-section { display: none; }
-.admin-section.active { display: block; }
-.admin-list { display: grid; gap: 10px; }
-.admin-item {
-  border: 1px solid var(--border);
-  border-radius: 9px;
-  padding: 13px;
-  display: grid;
-  grid-template-columns: 1fr 110px 100px;
-  gap: 10px;
-  align-items: center;
-}
-.admin-item input {
-  min-width: 0;
-  width: 100%;
-  padding: 9px;
-  border: 1px solid var(--border);
-  border-radius: 6px;
-}
-.admin-note {
-  color: var(--gray);
-  font-size: 13px;
-  line-height: 1.6;
-  margin-bottom: 15px;
-}
-.admin-actions { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 15px; }
-.admin-actions button { padding: 10px 14px; }
-.admin-title { margin-bottom: 16px; }
 @media(max-width:850px) {
   .products { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .hero-mark { width: 155px; height: 155px; font-size: 55px; }
@@ -349,8 +312,6 @@ footer strong { color: var(--gold-dark); }
   .product .btn { padding: 9px 5px; font-size: 12px; }
   .info-grid { grid-template-columns: 1fr; margin-top: 38px; }
   .section-heading { align-items: start; flex-direction: column; }
-  .admin-item { grid-template-columns: 1fr 1fr; }
-  .admin-item strong { grid-column: 1/-1; }
 }
 </style>
 </head>
@@ -361,7 +322,6 @@ footer strong { color: var(--gold-dark); }
     <div class="logo">EL <span>ARCA</span></div>
     <div class="nav-actions">
       <button class="btn btn-outline" onclick="openCart()">🛒 Carrito</button>
-      <button class="btn btn-gold" onclick="openAdmin()">Administrar</button>
     </div>
   </nav>
 </header>
@@ -456,81 +416,6 @@ footer strong { color: var(--gold-dark); }
   </div>
 </div>
 
-<!-- ADMINISTRACIÓN -->
-<div class="overlay" id="admin-overlay" onclick="overlayClose(event,'admin-overlay')">
-  <div class="modal" style="max-width:850px">
-    <div class="modal-head">
-      <h2>Panel administrativo</h2>
-      <button class="close" onclick="closeModal('admin-overlay')">×</button>
-    </div>
-    <div id="admin-login">
-      <p class="admin-note">Introduce tu PIN para acceder a la administración.</p>
-      <div class="field">
-        <label>PIN de administrador</label>
-        <input id="admin-pin" type="password" placeholder="PIN">
-      </div>
-      <button class="btn btn-gold full" onclick="loginAdmin()">Entrar al panel</button>
-      <p id="login-error" style="color:#c33;margin-top:10px"></p>
-    </div>
-
-    <div id="admin-content" style="display:none">
-      <div class="admin-tabs">
-        <button class="active" onclick="showAdminTab('inventory',this)">Inventario</button>
-        <button onclick="showAdminTab('settings',this)">Datos del negocio</button>
-        <button onclick="showAdminTab('security',this)">Seguridad</button>
-      </div>
-
-      <div class="admin-section active" id="tab-inventory">
-        <h3 class="admin-title">Productos e inventario</h3>
-        <p class="admin-note">Modifica el precio de venta y las unidades disponibles. Usa 0 si el producto no tiene existencias.</p>
-        <div class="admin-list" id="admin-products"></div>
-        <div class="admin-actions">
-          <button class="btn btn-gold" onclick="saveInventory()">Guardar inventario</button>
-        </div>
-      </div>
-
-      <div class="admin-section" id="tab-settings">
-        <h3 class="admin-title">Información del negocio</h3>
-        <div class="field">
-          <label>Nombre del negocio</label>
-          <input id="setting-name">
-        </div>
-        <div class="field">
-          <label>Número de WhatsApp (con código de país, solo números)</label>
-          <input id="setting-whatsapp" placeholder="Ejemplo: 584121234567">
-        </div>
-        <div class="field">
-          <label>Dirección</label>
-          <input id="setting-address">
-        </div>
-        <div class="field">
-          <label>Horario de atención</label>
-          <input id="setting-hours">
-        </div>
-        <div class="field">
-          <label>Enlace de Google Maps (opcional)</label>
-          <input id="setting-maps" placeholder="https://maps.google.com/...">
-        </div>
-        <button class="btn btn-gold full" onclick="saveSettings()">Guardar información</button>
-      </div>
-
-      <div class="admin-section" id="tab-security">
-        <h3 class="admin-title">Cambiar PIN</h3>
-        <p class="admin-note">El PIN inicial es 1234. Cámbialo por uno propio.</p>
-        <div class="field">
-          <label>PIN actual</label>
-          <input id="old-pin" type="password">
-        </div>
-        <div class="field">
-          <label>Nuevo PIN</label>
-          <input id="new-pin" type="password">
-        </div>
-        <button class="btn btn-gold full" onclick="changePin()">Actualizar PIN</button>
-      </div>
-    </div>
-  </div>
-</div>
-
 <script>
 const defaultProducts = [
   {id:1,name:"Coca-Cola",category:"Bebidas y refrescos",image:"assets/coca-cola.jpg",price:null,stock:0},
@@ -560,7 +445,7 @@ function load(key,fallback) {
 let products = load("arca_products",defaultProducts);
 let settings = load("arca_settings",{
   name:"El Arca",whatsapp:"",address:"Dirección por configurar",
-  hours:"Horario por configurar",maps:"",pin:"1234"
+  hours:"Horario por configurar",maps:""
 });
 let cart = [];
 let activeCategory = "Todos";
@@ -693,93 +578,6 @@ function sendOrder() {
   let message=`Hola, soy ${name}. Quiero realizar este pedido en ${settings.name}:\n\n${lines.join("\n")}\n\nTotal: ${hasUnknown?"Por confirmar":money(total)}\nForma de pago: ${payment}\nModalidad: Recoger en tienda`;
   if (notes) message+=`\nObservaciones: ${notes}`;
   window.open("https://wa.me/"+settings.whatsapp+"?text="+encodeURIComponent(message),"_blank");
-}
-function openAdmin() {
-  document.getElementById("admin-login").style.display="block";
-  document.getElementById("admin-content").style.display="none";
-  document.getElementById("admin-pin").value="";
-  document.getElementById("login-error").textContent="";
-  document.getElementById("admin-overlay").classList.add("show");
-}
-function loginAdmin() {
-  const pin=document.getElementById("admin-pin").value;
-  if (pin!==settings.pin) {
-    document.getElementById("login-error").textContent="PIN incorrecto. Inténtalo nuevamente.";
-    return;
-  }
-  document.getElementById("admin-login").style.display="none";
-  document.getElementById("admin-content").style.display="block";
-  renderAdminProducts();
-  loadSettingsForm();
-}
-function renderAdminProducts() {
-  document.getElementById("admin-products").innerHTML=products.map(p=>`
-    <div class="admin-item">
-      <strong>${p.name}</strong>
-      <div>
-        <label style="font-size:11px">Precio</label>
-        <input type="number" min="0" step="0.01" placeholder="Precio" id="price-${p.id}" value="${p.price===null?"":p.price}">
-      </div>
-      <div>
-        <label style="font-size:11px">Stock</label>
-        <input type="number" min="0" step="1" id="stock-${p.id}" value="${p.stock}">
-      </div>
-    </div>
-  `).join("");
-}
-function saveInventory() {
-  products=products.map(p=>{
-    const priceValue=document.getElementById("price-"+p.id).value;
-    const stockValue=document.getElementById("stock-"+p.id).value;
-    return {
-      ...p,
-      price:priceValue===""?null:Math.max(0,Number(priceValue)),
-      stock:Math.max(0,Math.floor(Number(stockValue)||0))
-    };
-  });
-  saveData();
-  renderProducts();
-  alert("Inventario guardado correctamente en este navegador.");
-}
-function showAdminTab(tab,button) {
-  document.querySelectorAll(".admin-tabs button").forEach(b=>b.classList.remove("active"));
-  button.classList.add("active");
-  document.querySelectorAll(".admin-section").forEach(s=>s.classList.remove("active"));
-  document.getElementById("tab-"+tab).classList.add("active");
-}
-function loadSettingsForm() {
-  document.getElementById("setting-name").value=settings.name;
-  document.getElementById("setting-whatsapp").value=settings.whatsapp;
-  document.getElementById("setting-address").value=settings.address;
-  document.getElementById("setting-hours").value=settings.hours;
-  document.getElementById("setting-maps").value=settings.maps;
-}
-function saveSettings() {
-  settings.name=document.getElementById("setting-name").value.trim()||"El Arca";
-  settings.whatsapp=document.getElementById("setting-whatsapp").value.replace(/\D/g,"");
-  settings.address=document.getElementById("setting-address").value.trim();
-  settings.hours=document.getElementById("setting-hours").value.trim();
-  settings.maps=document.getElementById("setting-maps").value.trim();
-  saveData();
-  updateBusinessInfo();
-  alert("Información del negocio guardada.");
-}
-function updateBusinessInfo() {
-  document.title=settings.name+" | Bodega";
-  document.querySelector(".logo").innerHTML=settings.name.toUpperCase().replace(" "," <span>")+"</span>";
-  document.getElementById("footer-address").textContent=settings.address;
-  document.getElementById("footer-hours").textContent=settings.hours;
-}
-function changePin() {
-  const oldPin=document.getElementById("old-pin").value;
-  const newPin=document.getElementById("new-pin").value;
-  if (oldPin!==settings.pin) { alert("El PIN actual es incorrecto."); return; }
-  if (newPin.length<4) { alert("El nuevo PIN debe tener al menos 4 caracteres."); return; }
-  settings.pin=newPin;
-  saveData();
-  document.getElementById("old-pin").value="";
-  document.getElementById("new-pin").value="";
-  alert("PIN actualizado.");
 }
 renderCategories();
 renderProducts();
