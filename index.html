@@ -33,9 +33,9 @@ body.dark .variant-option{background:#263b4d!important;color:#f1f6fb!important;b
 @media(max-width:850px){.header-inner{grid-template-columns:150px 1fr auto;gap:12px}.category-strip{grid-template-columns:repeat(3,minmax(0,1fr))}.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:600px){.rate-strip{margin:8px 14px 0;font-size:10px;padding:8px 10px}.topbar{display:none}.header-inner{grid-template-columns:1fr auto;padding:12px 15px;gap:10px}.logo{font-size:22px}.search{grid-column:1/-1;grid-row:2;height:41px;order:3}.header-actions{grid-column:2;grid-row:1}.header-actions .icon-btn:first-child{display:none}.location{padding:10px 15px 0}main{padding:12px 14px 85px}.hero{margin:10px 0 22px;min-height:170px;grid-template-columns:1fr .5fr}.hero-copy{padding:22px 18px}.hero h1{font-size:25px}.hero p{font-size:11px}.hero-art{padding:8px 4px}.hero-art img{max-height:190px;object-fit:contain}.category-strip{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.cat{padding:10px 5px}.cat-icon{width:48px;height:48px;font-size:23px}.cat-name{font-size:10px}.products{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.product-photo{height:135px}.product-body{padding:10px}.product h3{font-size:12px}.price{font-size:14px}.info-row{grid-template-columns:1fr;gap:8px}.bottom-nav{display:flex;position:fixed;bottom:0;left:0;right:0;z-index:25;background:#fff;border-top:1px solid var(--line);padding:8px 7px calc(8px + env(safe-area-inset-bottom));justify-content:space-around}.bottom-nav button{border:0;background:none;color:var(--muted);font-size:9px;display:flex;flex-direction:column;align-items:center;gap:3px;min-width:55px}.bottom-nav button span{font-size:19px}.bottom-nav button.active{color:var(--green);font-weight:900}footer{padding-bottom:90px}.detail{grid-template-columns:1fr}.detail-image{min-height:190px}.overlay{padding:0}.sheet{border-radius:18px 18px 0 0;max-height:92vh}}
 
-/* Hero: bolsas grandes y visibles a la derecha, con degradado suave de unión */
+/* Hero: franja más alta para dar mayor presencia a las bolsas */
 .hero{
-  min-height:300px;
+  min-height:370px;
   grid-template-columns:1fr 1fr;
   background:linear-gradient(108deg,#eaf4fc 0%,#eef8f0 48%,#f8f8e9 100%);
   border:1px solid rgba(23,105,170,.12);
@@ -46,7 +46,7 @@ body.dark .variant-option{background:#263b4d!important;color:#f1f6fb!important;b
   display:block;
   position:relative;
   min-width:0;
-  min-height:300px;
+  min-height:370px;
   height:100%;
   padding:0;
   overflow:hidden;
@@ -78,11 +78,11 @@ body.dark .variant-option{background:#263b4d!important;color:#f1f6fb!important;b
 .hero h1{color:#173b5a}
 .hero p{color:#526575}
 @media(max-width:640px){
-  .hero{min-height:230px;grid-template-columns:.95fr 1.05fr}
+  .hero{min-height:295px;grid-template-columns:.95fr 1.05fr}
   .hero-copy{padding:22px 14px}
   .hero h1{font-size:22px}
   .hero p{font-size:10px;line-height:1.4}
-  .hero-art{display:block;min-height:230px;height:100%;padding:0}
+  .hero-art{display:block;min-height:295px;height:100%;padding:0}
   .hero-art img{object-position:50% 76%;transform:scale(1.12)}
   .hero-art:before{background:linear-gradient(90deg,#eef8f0 0%,rgba(238,248,240,.32) 18%,transparent 48%)}
 }
