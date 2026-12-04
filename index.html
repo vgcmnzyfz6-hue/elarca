@@ -125,19 +125,21 @@ body.dark{--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#1
 
 
 
-/* Banner El Arca: diseño compacto, proporcionado y estable */
+
+/* Banner El Arca: compacto, sin franjas vacías y foto integrada */
 .hero{
   box-sizing:border-box!important;
   width:100vw!important;
-  margin:14px 0 27px calc(50% - 50vw)!important;
-  height:260px!important;
-  min-height:260px!important;
-  max-height:260px!important;
+  margin:12px 0 20px calc(50% - 50vw)!important;
+  height:300px!important;
+  min-height:300px!important;
+  max-height:300px!important;
   display:grid!important;
   grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
   align-items:stretch!important;
   overflow:hidden!important;
   border-radius:0!important;
+  background:#dce8df!important;
 }
 .hero-copy{
   box-sizing:border-box!important;
@@ -147,6 +149,8 @@ body.dark{--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#1
   flex-direction:column!important;
   justify-content:center!important;
   align-self:stretch!important;
+  position:relative!important;
+  z-index:3!important;
 }
 .hero .eyebrow{font-size:10px!important;letter-spacing:1.7px!important}
 .hero h1{font-size:clamp(22px,3vw,34px)!important;line-height:1.12!important;margin:9px 0!important}
@@ -168,23 +172,20 @@ body.dark{--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#1
   position:relative!important;
   min-width:0!important;
   min-height:0!important;
-  height:260px!important;
+  height:300px!important;
   padding:0!important;
   overflow:hidden!important;
-  display:flex!important;
-  align-items:center!important;
-  justify-content:center!important;
 }
 .hero-art img{
   display:block!important;
-  position:relative!important;
-  inset:auto!important;
+  position:absolute!important;
+  inset:0!important;
   width:100%!important;
   height:100%!important;
   max-height:none!important;
-  object-fit:contain!important;
-  object-position:center!important;
-  padding:8px!important;
+  object-fit:cover!important;
+  object-position:55% center!important;
+  padding:0!important;
   transform:none!important;
   border-radius:0!important;
   filter:saturate(.9) brightness(1.02)!important;
@@ -195,34 +196,38 @@ body.dark{--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#1
   inset:0!important;
   z-index:2!important;
   pointer-events:none!important;
-  background:linear-gradient(90deg,#eef8f0 0%,rgba(238,248,240,.25) 25%,transparent 60%)!important;
+  background:linear-gradient(90deg,#dce8df 0%,rgba(220,232,223,.82) 12%,rgba(220,232,223,.35) 34%,rgba(220,232,223,0) 68%)!important;
 }
 @media(max-width:640px){
   .hero{
     width:100vw!important;
-    height:278px!important;
-    min-height:278px!important;
-    max-height:278px!important;
-    margin:10px 0 22px calc(50% - 50vw)!important;
+    height:230px!important;
+    min-height:230px!important;
+    max-height:230px!important;
+    margin:8px 0 16px calc(50% - 50vw)!important;
     grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)!important;
   }
-  .hero-copy{padding:14px 15px!important}
-  .hero .eyebrow{font-size:9px!important;letter-spacing:1.35px!important}
-  .hero h1{font-size:21px!important;line-height:1.1!important;margin:8px 0!important}
-  .hero p{font-size:10.5px!important;line-height:1.35!important;margin:0!important}
+  .hero-copy{padding:11px 14px!important}
+  .hero .eyebrow{font-size:8px!important;letter-spacing:1.1px!important}
+  .hero h1{font-size:19px!important;line-height:1.08!important;margin:7px 0!important}
+  .hero p{font-size:10px!important;line-height:1.28!important;margin:0!important}
   .hero .primary{
-    min-height:38px!important;
-    margin-top:12px!important;
-    padding:9px 11px!important;
-    font-size:10px!important;
+    min-height:36px!important;
+    margin-top:10px!important;
+    padding:8px 10px!important;
+    font-size:9px!important;
   }
-  .hero-art{height:278px!important;min-height:278px!important;padding:0!important}
+  .hero-art{height:230px!important;min-height:230px!important}
   .hero-art img{
     width:100%!important;
     height:100%!important;
-    object-fit:contain!important;
-    object-position:center!important;
-    padding:5px 0!important;
+    object-fit:cover!important;
+    object-position:56% center!important;
+    padding:0!important;
+    filter:saturate(.9) brightness(1.02)!important;
+  }
+  .hero-art:before{
+    background:linear-gradient(90deg,#dce8df 0%,rgba(220,232,223,.78) 10%,rgba(220,232,223,.24) 34%,transparent 66%)!important;
   }
   .search input{font-size:16px!important}
 }
