@@ -222,6 +222,59 @@ body.dark{--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#1
   }
 }
 
+
+/* Ajuste visual final del hero: recorte compacto y foto suavizada */
+.hero-art{position:relative!important;overflow:hidden!important}
+.hero-art::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  pointer-events:none;
+  background:linear-gradient(90deg,rgba(222,232,222,0) 55%,rgba(222,232,222,.22) 100%);
+}
+.hero-art img{filter:saturate(.88) brightness(1.035)!important}
+@media(max-width:640px){
+  .hero{
+    min-height:360px!important;
+    height:360px!important;
+    max-height:360px!important;
+    overflow:hidden!important;
+    align-items:stretch!important;
+  }
+  .hero-copy{
+    padding:14px 14px!important;
+    align-self:center!important;
+  }
+  .hero .eyebrow{font-size:10px!important;letter-spacing:2px!important}
+  .hero h1{
+    font-size:21px!important;
+    line-height:1.1!important;
+    margin:8px 0!important;
+  }
+  .hero p{
+    font-size:10.5px!important;
+    line-height:1.35!important;
+    margin:8px 0!important;
+  }
+  .hero .primary{
+    min-height:38px!important;
+    margin-top:10px!important;
+    padding:9px 12px!important;
+    font-size:10px!important;
+  }
+  .hero-art{
+    min-height:360px!important;
+    height:360px!important;
+  }
+  .hero-art img{
+    height:100%!important;
+    object-fit:cover!important;
+    object-position:54% center!important;
+    padding:0!important;
+    filter:saturate(.86) brightness(1.04)!important;
+  }
+}
+
 </style>
 </head>
 <body>
