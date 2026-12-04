@@ -182,16 +182,16 @@ body.dark{--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#1
 <div class="overlay" id="orders-overlay" onclick="outsideClose(event,'orders-overlay')"><div class="sheet"><div class="sheet-head"><h2>Mis pedidos</h2><button class="close" onclick="closeSheet('orders-overlay')">×</button></div><div id="orders-content"></div></div></div>
 <script>
 const seed=[
-{id:1,name:"Coca-Cola",cat:"Bebidas y refrescos",emoji:"🥤",image:"assets/coca-cola.jpg",price:null,stock:0,desc:"Bebida refrescante. Consulta presentación y disponibilidad."},
-{id:2,name:"Colgate",cat:"Higiene personal",emoji:"🪥",image:"assets/colgate.jpg",price:null,stock:0,desc:"Producto de higiene personal."},
-{id:3,name:"Doritos",cat:"Snacks y golosinas",emoji:"🍟",image:"assets/doritos.jpg",price:null,stock:0,desc:"Snack para disfrutar en cualquier momento."},
-{id:4,name:"Harina P.A.N.",cat:"Víveres y alimentos",emoji:"🌽",image:"assets/harina-pan.jpg",price:null,stock:0,desc:"Harina de maíz para tus preparaciones."},
-{id:5,name:"Hojas de examen",cat:"Productos de uso diario",emoji:"📄",image:"assets/hojas-examen.jpg",price:null,stock:0,desc:"Material útil para estudio y oficina."},
-{id:6,name:"Mandarinas",cat:"Frutas y verduras",emoji:"🍊",image:"assets/mandarina.jpg",price:null,stock:0,desc:"Fruta fresca. Consulta disponibilidad."},
-{id:7,name:"Queso mozzarella",cat:"Lácteos",emoji:"🧀",image:"assets/queso-mozzarella.jpg",price:null,stock:0,desc:"Queso mozzarella. Consulta presentación."},
-{id:8,name:"Salchichas",cat:"Víveres y alimentos",emoji:"🌭",image:"assets/salchichas.jpg",price:null,stock:0,desc:"Producto alimenticio. Consulta presentación."},
-{id:9,name:"Helados Tío Rico",cat:"Lácteos",emoji:"🍦",image:"assets/tio-rico.jpeg",price:null,stock:0,desc:"Helados para refrescar tu día."},
-{id:10,name:"Jeringa desechable",cat:"Productos de uso diario",emoji:"🧴",image:"assets/jeringa.jpg",price:null,stock:0,desc:"Artículo desechable. Consulta disponibilidad."}
+{id:1,name:"Coca-Cola",cat:"Bebidas y refrescos",emoji:"🥤",image:"coca-cola.jpg",price:null,stock:0,desc:"Bebida refrescante. Consulta presentación y disponibilidad."},
+{id:2,name:"Colgate",cat:"Higiene personal",emoji:"🪥",image:"colgate.jpg",price:null,stock:0,desc:"Producto de higiene personal."},
+{id:3,name:"Doritos",cat:"Snacks y golosinas",emoji:"🍟",image:"doritos.jpg",price:null,stock:0,desc:"Snack para disfrutar en cualquier momento."},
+{id:4,name:"Harina P.A.N.",cat:"Víveres y alimentos",emoji:"🌽",image:"harina-pan.jpg",price:null,stock:0,desc:"Harina de maíz para tus preparaciones."},
+{id:5,name:"Hojas de examen",cat:"Productos de uso diario",emoji:"📄",image:"hojas-examen.jpg",price:null,stock:0,desc:"Material útil para estudio y oficina."},
+{id:6,name:"Mandarinas",cat:"Frutas y verduras",emoji:"🍊",image:"mandarina.jpg",price:null,stock:0,desc:"Fruta fresca. Consulta disponibilidad."},
+{id:7,name:"Queso mozzarella",cat:"Lácteos",emoji:"🧀",image:"queso-mozzarella.jpg",price:null,stock:0,desc:"Queso mozzarella. Consulta presentación."},
+{id:8,name:"Salchichas",cat:"Víveres y alimentos",emoji:"🌭",image:"salchichas.jpg",price:null,stock:0,desc:"Producto alimenticio. Consulta presentación."},
+{id:9,name:"Helados Tío Rico",cat:"Lácteos",emoji:"🍦",image:"tio-rico.jpeg",price:null,stock:0,desc:"Helados para refrescar tu día."},
+{id:10,name:"Jeringa desechable",cat:"Productos de uso diario",emoji:"🧴",image:"jeringa.jpg",price:null,stock:0,desc:"Artículo desechable. Consulta disponibilidad."}
 ];
 const cats=[["Todos","✨"],["Bebidas y refrescos","🥤"],["Snacks y golosinas","🍿"],["Productos de limpieza","🧼"],["Víveres y alimentos","🛒"],["Productos de uso diario","🧻"],["Frutas y verduras","🥑"],["Cigarrillos","🚬"],["Higiene personal","🪥"],["Lácteos","🥛"],["Panadería","🥖"]];
 function read(k,d){try{let x=localStorage.getItem(k);return x?JSON.parse(x):d}catch(e){return d}}
