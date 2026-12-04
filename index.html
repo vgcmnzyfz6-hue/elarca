@@ -35,7 +35,7 @@ body.dark .variant-option{background:#263b4d!important;color:#f1f6fb!important;b
 
 /* Hero: franja más alta para dar mayor presencia a las bolsas */
 .hero{
-  min-height:370px;
+  min-height:390px;
   grid-template-columns:1fr 1fr;
   background:linear-gradient(108deg,#eaf4fc 0%,#eef8f0 48%,#f8f8e9 100%);
   border:1px solid rgba(23,105,170,.12);
@@ -46,7 +46,7 @@ body.dark .variant-option{background:#263b4d!important;color:#f1f6fb!important;b
   display:block;
   position:relative;
   min-width:0;
-  min-height:370px;
+  min-height:390px;
   height:100%;
   padding:0;
   overflow:hidden;
@@ -68,22 +68,22 @@ body.dark .variant-option{background:#263b4d!important;color:#f1f6fb!important;b
   height:100%;
   max-width:none;
   max-height:none;
-  object-fit:cover;
-  object-position:50% 76%;
+  object-fit:contain;
+  object-position:center;
   border-radius:0;
   filter:drop-shadow(0 8px 13px rgba(23,50,74,.12));
-  transform:scale(1.13);
+  transform:none;
 }
 .hero .eyebrow{color:#1769aa;font-weight:800}
 .hero h1{color:#173b5a}
 .hero p{color:#526575}
 @media(max-width:640px){
-  .hero{min-height:295px;grid-template-columns:.95fr 1.05fr}
+  .hero{min-height:340px;grid-template-columns:.95fr 1.05fr}
   .hero-copy{padding:22px 14px}
   .hero h1{font-size:22px}
   .hero p{font-size:10px;line-height:1.4}
-  .hero-art{display:block;min-height:295px;height:100%;padding:0}
-  .hero-art img{object-position:50% 76%;transform:scale(1.12)}
+  .hero-art{display:block;min-height:340px;height:100%;padding:0}
+  .hero-art img{object-fit:contain;object-position:center;transform:none;padding:8px 2px}
   .hero-art:before{background:linear-gradient(90deg,#eef8f0 0%,rgba(238,248,240,.32) 18%,transparent 48%)}
 }
 
