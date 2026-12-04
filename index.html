@@ -232,6 +232,46 @@ body.dark{--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#1
   .search input{font-size:16px!important}
 }
 
+
+/* Cabecera fija y controles de apariencia visibles en móviles */
+@media(max-width:600px){
+  header{
+    position:sticky!important;
+    position:-webkit-sticky!important;
+    top:0!important;
+    z-index:100!important;
+    background:var(--white,#fff)!important;
+    box-shadow:0 3px 12px rgba(0,0,0,.12)!important;
+  }
+  .header-inner{
+    position:relative!important;
+    z-index:101!important;
+  }
+  .header-actions{
+    display:flex!important;
+    align-items:center!important;
+    gap:7px!important;
+  }
+  .header-actions .icon-btn:first-child{
+    display:flex!important;
+    align-items:center!important;
+    justify-content:center!important;
+    width:38px!important;
+    height:38px!important;
+    min-width:38px!important;
+    font-size:19px!important;
+    order:0!important;
+  }
+  .search{
+    position:relative!important;
+    z-index:102!important;
+    grid-column:1/-1!important;
+    grid-row:2!important;
+    width:100%!important;
+    margin:0!important;
+  }
+}
+
 </style>
 </head>
 <body>
@@ -344,7 +384,7 @@ function clearSearch(){const input=document.getElementById("search");input.value
 function renderProducts(){let q=normalizeSearch(document.getElementById("search").value);let list=products.filter(p=>(q||active==="Todos"||p.cat===active)&&(!q||normalizeSearch([p.name,p.cat,p.desc].join(" ")).includes(q)));let root=document.getElementById("products");if(!list.length){root.innerHTML='<div class="muted" style="grid-column:1/-1;padding:25px;text-align:center">No hay productos que coincidan con tu búsqueda.</div>';return}root.innerHTML=list.map((p,index)=>`<article class="product"><span class="product-tag">${p.stock<=0?"Agotado":(index===0?"Popular":"Disponible")}</span><button class="favorite-btn ${favorites.includes(p.id)?"active":""}" aria-label="Guardar ${esc(p.name)} en favoritos" onclick="toggleFavorite(${p.id},event)">${favorites.includes(p.id)?"♥":"♡"}</button><div class="product-photo" onclick="openDetail(${p.id})"><img loading="lazy" src="${esc(p.image)}" alt="${esc(p.name)}" onerror="this.remove();this.parentElement.innerHTML='<span class=placeholder>${p.emoji}</span>'"></div><div class="product-body"><div class="product-category">${esc(p.cat)}</div><h3>${esc(p.name)}</h3><div class="rating">★ Producto de El Arca</div><div class="product-bottom">${priceMarkup(p.price)}<button class="add" aria-label="Ver ${esc(p.name)}" onclick="openDetail(${p.id})" ${p.stock<=0?"title='No disponible'":""}>+</button></div><div class="stock-note">${p.stock>0?`Disponible · ${p.stock}`:"No disponible"}</div></div></article>`).join("")}
 function toggleFavorite(id,event){if(event)event.stopPropagation();favorites=favorites.includes(id)?favorites.filter(x=>x!==id):[...favorites,id];localStorage.setItem("arca_favorites_v1",JSON.stringify(favorites));renderProducts()}
 function showFavorites(){active="Todos";document.getElementById("search").value="";let list=products.filter(p=>favorites.includes(p.id));document.getElementById("products-title").textContent="Mis favoritos";document.getElementById("products").innerHTML=list.length?list.map(p=>`<article class="product"><button class="favorite-btn active" onclick="toggleFavorite(${p.id},event)">♥</button><div class="product-photo" onclick="openDetail(${p.id})"><img src="${esc(p.image)}" alt="${esc(p.name)}"></div><div class="product-body"><div class="product-category">${esc(p.cat)}</div><h3>${esc(p.name)}</h3>${priceMarkup(p.price)}<button class="primary wide" style="margin-top:9px" onclick="openDetail(${p.id})">Ver producto</button></div></article>`).join(""):'<p class="muted">Todavía no has guardado favoritos. Pulsa el corazón de cualquier producto para guardarlo.</p>';document.getElementById("catalogo").scrollIntoView({behavior:"smooth"})}
-function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("arca_dark_v1",document.body.classList.contains("dark")?"1":"0")}
+function updateThemeControls(){const dark=document.body.classList.contains("dark");const b=document.querySelector(".header-actions .icon-btn[aria-label=\"Cambiar tema\"]");if(b){b.textContent=dark?"☀":"☾";b.title=dark?"Cambiar a modo claro":"Cambiar a modo oscuro";b.setAttribute("aria-label",b.title)}const t=document.querySelector(".customer-tools .tool-pill:last-child");if(t)t.textContent=dark?"☀ Cambiar a modo claro":"☾ Cambiar a modo oscuro"}function toggleTheme(){document.body.classList.toggle("dark");localStorage.setItem("arca_dark_v1",document.body.classList.contains("dark")?"1":"0");updateThemeControls()}
 function openOrders(){let root=document.getElementById("orders-content");root.innerHTML=orderHistory.length?orderHistory.slice().reverse().map(o=>`<div class="order-card"><b>Pedido ${esc(o.code)}</b><div class="order-status">${esc(o.status)}</div><small>${esc(o.date)}</small><p class="muted">${o.items.map(i=>esc(i.name)+" × "+i.qty).join(" · ")}</p><button class="tool-pill" onclick="repeatOrder('${esc(o.code)}')">Comprar de nuevo</button></div>`).join(""):'<p class="muted">Aún no tienes pedidos registrados desde este navegador.</p>';document.getElementById("orders-overlay").classList.add("show")}
 function repeatOrder(code){let o=orderHistory.find(x=>x.code===code);if(!o)return;cart=[];o.items.forEach(i=>{let p=products.find(x=>x.id===i.id);if(p&&p.stock>0)cart.push({id:p.id,qty:Math.min(i.qty,p.stock),variant:i.variant||""})});count();closeSheet("orders-overlay");openCart()}
 function add(id,n=1,variant=""){let p=products.find(x=>x.id===id);if(!p)return;if(p.stock<=0){showAvailability(`¡${p.name} no está disponible por ahora!`);return}let amount=Math.max(1,Math.floor(Number(n)||1));let item=cart.find(x=>x.id===id&&x.variant===(variant||""));let already=item?item.qty:0;if(already+amount>p.stock){showAvailability(`Solo quedan ${p.stock-already} unidades disponibles de ${p.name}.`);return}if(item)item.qty+=amount;else cart.push({id,qty:amount,variant:variant||""});count();if(document.getElementById("cart-overlay").classList.contains("show"))renderCart();showAvailability("Producto agregado al carrito.") }
@@ -358,7 +398,7 @@ function closeSheet(id){document.getElementById(id).classList.remove("show")}fun
 function sendOrder(){if(cart.some(i=>i.qty>products.find(p=>p.id===i.id).stock)){showAvailability("Hay productos cuya cantidad supera el inventario disponible. Revisa tu carrito.");return}if(!cart.length){alert("Tu carrito está vacío.");return}if(!settings.whatsapp){alert("El WhatsApp de la bodega todavía no está configurado.");return}let name=document.getElementById("customer-name").value.trim();if(!name){alert("Escribe tu nombre.");return}let lines=[],total=0,unknown=false;cart.forEach(i=>{let p=products.find(x=>x.id===i.id);if(p.price===null)unknown=true;else total+=p.price*i.qty;lines.push(`• ${p.name}${i.variant?" ("+i.variant+")":""} x${i.qty} — ${p.price===null?"Precio por confirmar":cash(p.price)+(bcvRate?.USD?" / "+formatVES(p.price*bcvRate.USD):"")}`)});let msg=`Hola, soy ${name}. Quiero hacer este pedido en ${settings.name}:\\n\\n${lines.join("\\n")}\\n\\nTotal: ${unknown?"Por confirmar":cash(total)+(bcvRate?.USD?" / "+formatVES(total*bcvRate.USD):"")}\\nTasa BCV: ${bcvRate?.USD?formatVES(bcvRate.USD)+" por USD (vigencia "+rateDate()+")":"No disponible"}\\nPago: ${document.getElementById("payment").value}\\nEntrega: Recoger en tienda`;const order={code:"AR-"+Date.now().toString().slice(-7),date:new Date().toLocaleString("es-VE"),status:"Enviado a WhatsApp · esperando confirmación de la bodega",items:cart.map(i=>({id:i.id,name:products.find(p=>p.id===i.id).name,qty:i.qty,variant:i.variant||""}))};orderHistory.push(order);localStorage.setItem("arca_orders_v1",JSON.stringify(orderHistory));window.open("https://wa.me/"+settings.whatsapp+"?text="+encodeURIComponent(msg),"_blank")}
 function goHome(b){document.querySelectorAll(".bottom-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
 function goCategories(b){document.querySelectorAll(".bottom-nav button").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("catalogo").scrollIntoView({behavior:"smooth"})}
-if(localStorage.getItem("arca_dark_v1")==="1")document.body.classList.add("dark");renderCategories();renderProducts();count();document.addEventListener("click",e=>{if(!e.target.closest(".search"))document.getElementById("search-suggestions")?.classList.remove("show")});renderRate();refreshRate(false);setInterval(()=>refreshRate(false),30*60*1000);
+if(localStorage.getItem("arca_dark_v1")==="1")document.body.classList.add("dark");updateThemeControls();renderCategories();renderProducts();count();document.addEventListener("click",e=>{if(!e.target.closest(".search"))document.getElementById("search-suggestions")?.classList.remove("show")});renderRate();refreshRate(false);setInterval(()=>refreshRate(false),30*60*1000);
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.89.0/dist/umd/supabase.js"></script><script>
 (function(){
