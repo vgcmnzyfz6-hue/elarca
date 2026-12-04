@@ -275,6 +275,74 @@ body.dark{--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#1
   }
 }
 
+
+/* Recorte exacto del banner móvil según la referencia marcada */
+@media(max-width:600px){
+  main{padding-top:12px!important}
+  .hero{
+    box-sizing:border-box!important;
+    width:100vw!important;
+    height:278px!important;
+    min-height:278px!important;
+    max-height:278px!important;
+    margin:10px 0 22px!important;
+    overflow:hidden!important;
+    display:grid!important;
+    grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important;
+    align-items:stretch!important;
+  }
+  .hero-copy{
+    box-sizing:border-box!important;
+    min-width:0!important;
+    padding:14px 15px!important;
+    display:flex!important;
+    flex-direction:column!important;
+    justify-content:center!important;
+    align-self:stretch!important;
+  }
+  .hero .eyebrow{font-size:9px!important;letter-spacing:1.5px!important}
+  .hero h1{font-size:21px!important;line-height:1.1!important;margin:8px 0!important}
+  .hero p{font-size:11px!important;line-height:1.35!important;margin:0!important}
+  .hero .primary{
+    display:inline-flex!important;
+    align-self:flex-start!important;
+    width:auto!important;
+    min-height:38px!important;
+    margin-top:12px!important;
+    padding:9px 12px!important;
+    font-size:10px!important;
+    white-space:nowrap!important;
+  }
+  .hero-art{
+    position:relative!important;
+    min-width:0!important;
+    min-height:278px!important;
+    height:278px!important;
+    overflow:hidden!important;
+    padding:0!important;
+  }
+  .hero-art img{
+    position:absolute!important;
+    inset:0!important;
+    width:100%!important;
+    height:100%!important;
+    max-height:none!important;
+    object-fit:cover!important;
+    object-position:54% center!important;
+    padding:0!important;
+    transform:none!important;
+    filter:saturate(.88) brightness(1.02)!important;
+  }
+  .hero-art:before{
+    content:""!important;
+    position:absolute!important;
+    inset:0!important;
+    z-index:2!important;
+    pointer-events:none!important;
+    background:linear-gradient(90deg,#eef8f0 0%,rgba(238,248,240,.52) 12%,rgba(238,248,240,.12) 34%,transparent 58%)!important;
+  }
+}
+
 </style>
 </head>
 <body>
