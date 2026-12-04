@@ -123,6 +123,34 @@ body.dark{--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#1
 .order-card{border:1px solid var(--line);border-radius:12px;padding:13px;margin:10px 0;background:var(--white)}.order-status{font-size:11px;font-weight:850;color:var(--green)}
 @media(max-width:600px){.customer-tools{gap:6px}.tool-pill{padding:8px 10px}.related-item{flex-basis:100px}}
 
+
+/* Ajustes solicitados: banner horizontal y buscador sin zoom en móviles */
+.hero{
+  width:100vw;
+  margin-left:calc(50% - 50vw);
+  margin-right:calc(50% - 50vw);
+  min-height:190px!important;
+  height:190px;
+  grid-template-columns:minmax(0,1fr) minmax(0,1fr)!important;
+  border-radius:0!important;
+  border-left:0!important;
+  border-right:0!important;
+  box-shadow:none!important;
+}
+.hero-copy{padding:22px max(24px,calc((100vw - 1180px)/2))!important}
+.hero-art{min-height:190px!important}
+.hero-art img{transform:scale(1.02)!important}
+@media(max-width:640px){
+  .hero{min-height:145px!important;height:145px;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)!important}
+  .hero-copy{padding:14px 15px!important}
+  .hero h1{font-size:19px!important;margin:6px 0}
+  .hero p{font-size:10px!important;line-height:1.35}
+  .hero .primary{margin-top:9px;padding:9px 11px;font-size:10px}
+  .hero-art{min-height:145px!important}
+  .hero-art img{transform:scale(1.02)!important}
+  .search input{font-size:16px!important}
+}
+
 </style>
 </head>
 <body>
