@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#ffffff">
+<meta name="theme-color" content="#0e4f86">
 <title>El Arca | Bodega</title>
 <style>
 :root{--brand:#1769aa;--brand-dark:#0e4f86;--ink:#202a35;--muted:#74808b;--line:#e5ebf0;--soft:#f1f7fb;--white:#fff;--green:#25834b;--green-soft:#eaf6ee;--yellow:#ffd447}
@@ -313,6 +313,122 @@ body.dark #catalogo .product-tag{background:#d4f36a;color:#172219}
 @media(max-width:1050px){.aisles-grid{grid-template-columns:repeat(4,minmax(0,1fr))}#catalogo .products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media(max-width:760px){.quick-aisles{margin:14px 0 22px;padding:20px 14px;border-radius:17px}.aisles-heading{margin-bottom:14px}.aisles-mark{display:none}.aisles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.aisles-grid button{min-height:108px;padding:12px;border-radius:13px}.aisles-grid i{width:38px;height:38px;font-size:21px}.aisles-grid b{font-size:12px}.aisles-grid small{font-size:9px}#catalogo .products{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}#catalogo .product{grid-template-columns:76px minmax(0,1fr);min-height:116px;border-radius:12px}#catalogo .product-photo,#catalogo .product-photo img{min-height:116px}#catalogo .product-body{padding:10px 8px 8px}#catalogo .product h3{font-size:12px}#catalogo .product-bottom .price{font-size:15px}#catalogo .product-bottom .add{width:30px;height:30px;min-width:30px}}
 @media(max-width:390px){#catalogo .products{grid-template-columns:1fr}#catalogo .product{grid-template-columns:92px minmax(0,1fr)}}
+
+
+/* Ajuste final de identidad visual: azul, amarillo y verde */
+:root{
+ --brand:#1769aa;--brand-dark:#0e4f86;--ink:#1e2b38;--muted:#687887;
+ --line:#dce6ed;--soft:#eef5fa;--white:#fff;
+ --green:#21834b;--green-soft:#e8f5ec;--yellow:#ffd447;
+}
+body{background:#f7fafc;color:var(--ink)}
+.topbar{background:#0e4f86;color:#eaf4fb;border-color:#0e4f86}
+header{background:#fff;border-bottom:1px solid #dce6ed}
+.logo span{color:var(--yellow)}
+.search{background:#f0f6fa;border-color:#e1ebf2}
+.search:focus-within{border-color:var(--brand);box-shadow:0 0 0 3px #1769aa18}
+.icon-btn{border-color:#dce6ed;color:#0e4f86}
+.count{background:var(--green)}
+.location b,.section-head .see{color:var(--green)}
+.primary{background:var(--yellow);color:#18364d}
+.primary:hover{background:#f3c72f}
+.hero{background:linear-gradient(108deg,#e7f2fb 0%,#edf7f0 55%,#fff8d9 100%);border-color:#d8e7f1}
+.hero-art{background:linear-gradient(90deg,#edf7f0 0%,rgba(237,247,240,.3) 40%,#fff8d9 100%)}
+.hero-art:before{background:linear-gradient(90deg,#edf7f0 0%,rgba(237,247,240,.45) 18%,rgba(237,247,240,0) 48%),linear-gradient(0deg,rgba(255,248,217,.15),transparent 35%)}
+.hero .eyebrow{color:#0e4f86}.hero h1{color:#123d5e}.hero p{color:#526779}
+.cat:hover,.cat.active{border-color:var(--brand);background:#eef6fc}
+.cat-icon{background:#eaf3fa;color:#0e4f86}
+.filters{background:linear-gradient(135deg,#e9f4fb,#edf7ef 60%,#fff9df);border-color:#dce9ef}
+.chip.active{color:#0e4f86}
+.glass-indicator{background:linear-gradient(135deg,#fff,#fff9df);border-color:#fff;box-shadow:0 4px 14px #1769aa20}
+.product-category,#catalogo .product-category{color:var(--green)}
+.add{background:var(--yellow);color:#17364d}
+.add:hover{background:#f0c52e}
+.product-tag{background:#fff1b8;color:#705500}
+.tool-pill{border-color:#dce6ed}
+.bottom-nav button.active{color:var(--brand)}
+.quick-aisles{background:#fff;border-color:#dce6ed}
+.aisles-eyebrow{color:var(--brand)}
+.aisles-grid button:hover{border-color:var(--brand);background:#eef6fc}
+.aisles-grid i{background:#eaf3fa}
+#catalogo .product{border-color:#dce6ed}
+#catalogo .product-photo{background:#f0f6fa}
+#catalogo .product-bottom .price{color:#123d5e}
+#catalogo .product-bottom .add{background:var(--yellow);color:#17364d}
+body.dark{--brand:#69b7ee;--brand-dark:#a5d8fa;--ink:#e8eef5;--muted:#aab7c5;--line:#334454;--soft:#1e2c39;--white:#172431;--green:#70c58e;--green-soft:#173b2a;--yellow:#d9ef68}
+body.dark .topbar{background:#0d1c29;color:#d7e8f5}
+body.dark .hero{background:linear-gradient(108deg,#1a3448,#1c3a2b 58%,#3d3a1c);border-color:#355064;filter:none}
+body.dark .hero-art{background:linear-gradient(90deg,#1c3a2b,transparent 65%)}
+body.dark .hero-art:before{background:linear-gradient(90deg,#1c3a2b 0%,rgba(28,58,43,.42) 25%,transparent 60%)}
+body.dark .hero h1,body.dark .hero p{color:#f0f5f8}
+body.dark .aisles-eyebrow{color:#b9e56a}
+body.dark .aisles-grid i{color:#b9e56a}
+body.dark #catalogo .product-bottom .price{color:#eaf3fb}
+
+/* Ajustes táctiles y de lectura para móviles */
+@media(max-width:760px){
+ html{scroll-padding-top:112px}
+ body{font-size:14px}
+ .header-inner{padding:9px 12px 10px;gap:8px}
+ .logo{font-size:21px;letter-spacing:-.8px}
+ .header-actions{gap:6px}
+ .header-actions .icon-btn:first-child,.header-actions .icon-btn{width:36px!important;height:36px!important;min-width:36px!important;border-radius:11px;font-size:17px}
+ .search{height:43px;border-radius:13px;padding:0 12px}
+ .location{font-size:11px}
+ main{padding:9px 12px calc(100px + env(safe-area-inset-bottom))}
+ .hero{margin:8px 0 15px calc(50% - 50vw)!important;width:100vw!important;border-radius:0!important}
+ .hero-copy{padding:12px 14px!important}
+ .hero h1{font-size:clamp(18px,5.4vw,23px)!important;line-height:1.12!important}
+ .hero p{font-size:10px!important;line-height:1.35!important}
+ .hero .primary{min-height:38px!important;padding:9px 11px!important;font-size:10px!important}
+ .section{margin:20px 0}
+ .section-head{align-items:center;margin-bottom:11px}
+ .section-head h2{font-size:18px}
+ .quick-aisles{margin:13px 0 20px;padding:17px 12px;border-radius:15px}
+ .aisles-heading h2{font-size:22px;letter-spacing:-.5px}
+ .aisles-heading p{font-size:11px}
+ .aisles-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+ .aisles-grid button{min-height:100px;padding:11px;border-radius:12px;gap:9px}
+ .aisles-grid i{width:36px;height:36px;border-radius:11px;font-size:20px}
+ .aisles-grid b{font-size:12px;line-height:1.2}
+ .aisles-grid small{font-size:9px;line-height:1.25}
+ .customer-tools{display:flex;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;padding:2px 1px 7px;margin:8px 0 12px}
+ .customer-tools::-webkit-scrollbar{display:none}
+ .tool-pill{flex:0 0 auto;min-height:36px;padding:8px 11px;font-size:10px}
+ /* Una sola columna: tarjetas amplias, sin textos apretados */
+ #catalogo .products{grid-template-columns:minmax(0,1fr)!important;gap:9px}
+ #catalogo .product{grid-template-columns:104px minmax(0,1fr)!important;min-height:126px;border-radius:13px}
+ #catalogo .product-photo,#catalogo .product-photo img{min-height:126px;height:100%}
+ #catalogo .product-photo img{padding:9px;object-fit:contain}
+ #catalogo .product-body{padding:11px 12px 10px}
+ #catalogo .product-category{font-size:9px;line-height:1.25}
+ #catalogo .product h3{font-size:14px;line-height:1.25;margin:5px 0;overflow-wrap:anywhere}
+ #catalogo .rating{font-size:10px}
+ #catalogo .product-bottom{margin-top:7px}
+ #catalogo .product-bottom .price{font-size:18px}
+ #catalogo .product-bottom .add{width:38px;height:38px;min-width:38px;border-radius:11px;font-size:21px}
+ #catalogo .stock-note{font-size:10px}
+ #catalogo .product-tag{font-size:9px;top:7px;left:7px}
+ #catalogo .favorite-btn{width:30px;height:30px;top:7px;right:7px}
+ .bottom-nav{padding:8px 5px calc(9px + env(safe-area-inset-bottom));box-shadow:0 -5px 18px #102b4010}
+ .bottom-nav button{min-width:0;flex:1;font-size:10px;gap:4px}
+ .bottom-nav button span{font-size:20px}
+ .sheet{width:100%;max-width:100%;max-height:90dvh;overflow-y:auto;padding-bottom:calc(16px + env(safe-area-inset-bottom))}
+ .detail{gap:14px}
+ .detail-image{min-height:170px}
+ .search-suggestions{max-height:55dvh}
+}
+@media(max-width:380px){
+ .header-inner{padding-left:10px;padding-right:10px}
+ .logo{font-size:19px}
+ .header-actions .icon-btn:first-child,.header-actions .icon-btn{width:33px!important;height:33px!important;min-width:33px!important}
+ main{padding-left:10px;padding-right:10px}
+ #catalogo .product{grid-template-columns:92px minmax(0,1fr)!important}
+ #catalogo .product-body{padding:9px}
+ #catalogo .product h3{font-size:13px}
+ #catalogo .product-bottom .price{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}}
 
 </style>
 </head>
