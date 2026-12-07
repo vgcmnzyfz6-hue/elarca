@@ -683,6 +683,20 @@ async function loadPublicCatalog(){
  if(sr.error){console.error(sr.error);return}
  publicStoreId=sr.data.id;
  settings={name:sr.data.name||"El Arca",whatsapp:sr.data.whatsapp||"",address:sr.data.address||"Dirección por configurar",hours:sr.data.business_hours||"Horario por configurar",maps:sr.data.maps_url||""};
+ const locationLabel=document.getElementById("location-label");
+ if(locationLabel){
+   locationLabel.innerHTML=settings.maps
+     ? '<a href="'+esc(settings.maps)+'" target="_blank" rel="noopener noreferrer" style="color:inherit;text-decoration:underline;text-underline-offset:3px">'+esc(settings.address)+'</a>'
+     : esc(settings.address);
+ }
+ const footerAddress=document.getElementById("footer-address");
+ if(footerAddress) footerAddress.textContent=settings.address;
+ const footerHours=document.getElementById("footer-hours");
+ if(footerHours) footerHours.textContent=settings.hours;
+ const mapsLink=document.getElementById("maps-link");
+ if(mapsLink) mapsLink.innerHTML=settings.maps
+   ? '<a href="'+esc(settings.maps)+'" target="_blank" rel="noopener noreferrer">📍 Cómo llegar a El Arca</a>'
+   : "";
  const cr=await db.from("categories").select("id,name,sort_order").eq("store_id",publicStoreId).eq("is_active",true).order("sort_order");
  const pr=await db.from("products").select("id,category_id,name,description,image_url,is_featured,product_variants(id,variant_name,unit,quantity,sale_price,stock,is_available,is_active)").eq("store_id",publicStoreId).eq("is_active",true).order("name");
  if(cr.error||pr.error){console.error(cr.error||pr.error);return}
