@@ -15,6 +15,7 @@ var pages=[["dashboard","Resumen del negocio","Indicadores y alertas"],["supplie
 pages.forEach(function(p){var s=document.createElement("section");s.className="admin-extra-view";s.id="view-"+p[0];s.innerHTML='<div class="page-head"><div><div class="eyebrow">El Arca · Administración</div><h1>'+p[1]+'</h1><div class="sub">'+p[2]+'</div></div></div><div id="ae-'+p[0]+'"></div>';content.appendChild(s)});
 function show(id){current=id;document.querySelectorAll(".view,.admin-extra-view").forEach(function(x){x.classList.remove("active")});$("view-"+id).classList.add("active");document.querySelectorAll(".nav button").forEach(function(b){b.classList.toggle("active",b.dataset.ae===id||b.dataset.view===id)});if($("crumb"))$("crumb").textContent=pages.find(function(p){return p[0]===id})[1];loadPage(id)}
 nav.querySelectorAll("button").forEach(function(b){b.onclick=function(){show(b.dataset.ae)}});
+document.querySelectorAll(".sidebar [data-view]").forEach(function(b){b.addEventListener("click",function(){document.querySelectorAll(".admin-extra-view").forEach(function(x){x.classList.remove("active")})},true)});
 function table(head,rows){return '<div class="ae-wrap"><table class="ae-table"><thead><tr>'+head.map(function(x){return "<th>"+x+"</th>"}).join("")+'</tr></thead><tbody>'+(rows||'<tr><td colspan="'+head.length+'">No hay registros.</td></tr>')+'</tbody></table></div>'}
 function button(id,label){return '<button class="btn btn-green" id="'+id+'">'+label+'</button>'}
 async function loadBase(){
