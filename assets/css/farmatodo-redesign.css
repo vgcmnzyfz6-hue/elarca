@@ -150,3 +150,21 @@ body.dark footer{background:#0b1722}
  .aisles-grid button i{width:34px;height:34px}
  .product-photo{height:112px}
 }
+
+
+/* Acción principal para volver al catálogo completo */
+.section-head .see{
+ display:inline-flex;align-items:center;justify-content:center;gap:9px;
+ min-height:44px;padding:11px 17px;border:1px solid #e6bd32;
+ border-radius:12px;background:var(--yellow);color:#1b2d3c;
+ font-size:13px;font-weight:900;white-space:nowrap;
+ box-shadow:0 3px 0 #e6bd32;transition:transform .18s,filter .18s,box-shadow .18s;
+}
+.section-head .see span{font-size:17px;line-height:1}
+.section-head .see:hover{transform:translateY(-1px);filter:brightness(1.02);box-shadow:0 4px 0 #d8ad26}
+.section-head .see:focus-visible{outline:3px solid rgba(23,105,170,.35);outline-offset:3px}
+body.dark .section-head .see{background:var(--yellow);border-color:#e6bd32;color:#1b2d3c}
+@media(max-width:700px){
+ .section-head{display:flex;flex-direction:column;align-items:stretch;gap:11px}
+ .section-head .see{width:100%;min-height:43px;font-size:12px}
+}
