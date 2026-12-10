@@ -118,4 +118,5 @@ $("inventory-search").addEventListener("input",renderInventory);$("products-sear
 db.auth.getSession().then(r=>sessionStart(r.data.session));
 db.auth.onAuthStateChange((_event,session)=>{if(session&&(!posUser||posUser.id!==session.user.id))sessionStart(session);else if(!session&&posUser){posUser=null;gate.style.display="flex";setStatus("Sin sesión",false)}});
 })();
-</script></body></html>
+</script><script src="assets/js/admin-modules.js"></script>
+</body></html>
