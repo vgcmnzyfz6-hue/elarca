@@ -49,7 +49,7 @@
   </section>
 
   <section class="section" id="catalogo">
-    <div class="section-head"><div><h2 id="products-title">Productos populares</h2><p>Selecciona los productos que deseas comprar</p></div><button class="see" onclick="selectCategory('Todos')">Ver todos</button></div>
+    <div class="section-head"><div><h2 id="products-title">Productos populares</h2><p>Selecciona los productos que deseas comprar</p></div><button class="see" type="button" aria-label="Mostrar todos los productos" onclick="selectCategory('Todos')"><span aria-hidden="true">⌂</span> Ver todos los productos</button></div>
     <div class="filters" id="filters"></div>
     <div class="customer-tools"><button class="tool-pill" onclick="showFavorites()">♡ Mis favoritos</button><button class="tool-pill" onclick="openOrders()">▤ Mis pedidos</button><button class="tool-pill" onclick="toggleTheme()">◐ Cambiar apariencia</button></div><div class="products" id="products"></div>
   </section>
