@@ -177,3 +177,25 @@ body.dark .section-head .see{background:var(--yellow);border-color:#e6bd32;color
 .hero-copy{position:relative;z-index:1}
 body.dark .hero{background:radial-gradient(ellipse 47% 115% at 82% 48%,#24435a 0%,#203b51 58%,transparent 59%),linear-gradient(115deg,#1b3043 0%,#1b3043 55%,#20384d 100%)!important}
 body.dark .hero-art{background:transparent!important}
+
+
+/* Ajuste definitivo del fondo del hero según la referencia aprobada */
+html body main .hero{
+  background:
+    radial-gradient(ellipse 52% 125% at 82% 46%, #dff3ff 0%, #e7f5ff 57%, rgba(231,245,255,0) 57.5%),
+    linear-gradient(112deg,#f8fbff 0%,#f2f7fc 54%,#e7f3fc 100%) !important;
+  border:1px solid #d8eaff !important;
+}
+html body main .hero .hero-art,
+html body main .hero .hero-art::before{
+  background:transparent !important;
+  background-image:none !important;
+}
+html body main .hero .hero-art::before{display:none !important;content:none !important}
+html body.dark main .hero{
+  background:
+    radial-gradient(ellipse 52% 125% at 82% 46%, #24465f 0%, #203e56 57%, rgba(32,62,86,0) 57.5%),
+    linear-gradient(112deg,#1b3043 0%,#1b3043 54%,#20384d 100%) !important;
+  border-color:#38536a !important;
+}
+html body.dark main .hero .hero-art{background:transparent!important;background-image:none!important}
