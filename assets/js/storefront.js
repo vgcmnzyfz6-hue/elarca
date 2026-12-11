@@ -120,4 +120,10 @@ renderSearchSuggestions=function(){const input=document.getElementById("search")
 showFavorites=function(){active="Todos";document.getElementById("search").value="";const list=products.filter(p=>favorites.includes(p.id));document.getElementById("products-title").textContent="Mis favoritos";document.getElementById("products").innerHTML=list.length?list.map(p=>'<article class="product"><button class="favorite-btn active" onclick="toggleFavorite(\''+p.id+'\',event)">♥</button><div class="product-photo" onclick="openDetail(\''+p.id+'\')"><img src="'+esc(p.image)+'" alt="'+esc(p.name)+'"></div><div class="product-body"><div class="product-category">'+esc(p.cat)+'</div><h3>'+esc(p.name)+'</h3>'+priceMarkup(p.price)+'<button class="primary wide" style="margin-top:9px" onclick="openDetail(\''+p.id+'\')">Ver producto</button></div></article>').join(""):'<p class="muted">Todavía no has guardado favoritos. Pulsa el corazón de cualquier producto para guardarlo.</p>';document.getElementById("catalogo").scrollIntoView({behavior:"smooth"})};
 async function boot(){await loadPublicCatalog();publicChannel=db.channel("el-arca-public-catalog").on("postgres_changes",{event:"*",schema:"public",table:"categories",filter:"store_id=eq."+publicStoreId},loadPublicCatalog).on("postgres_changes",{event:"*",schema:"public",table:"products",filter:"store_id=eq."+publicStoreId},loadPublicCatalog).on("postgres_changes",{event:"*",schema:"public",table:"product_variants",filter:"store_id=eq."+publicStoreId},loadPublicCatalog).subscribe()}
 boot();
+// Realtime sincroniza al instante; este respaldo cubre desconexiones temporales.
+let publicRefreshBusy=false;
+const refreshPublicCatalog=async()=>{if(publicRefreshBusy||document.visibilityState==='hidden')return;publicRefreshBusy=true;try{await loadPublicCatalog()}finally{publicRefreshBusy=false}};
+window.addEventListener('focus',refreshPublicCatalog);
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')refreshPublicCatalog()});
+setInterval(refreshPublicCatalog,30000);
 })();
