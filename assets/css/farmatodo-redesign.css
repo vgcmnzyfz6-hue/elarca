@@ -171,7 +171,9 @@ body.dark .section-head .see{background:var(--yellow);border-color:#e6bd32;color
 }
 
 
-/* Fondo uniforme en el banner: la zona de la bolsa usa el mismo tono que el texto */
-.hero{background:#edf4fa!important}
-.hero-art{background:#edf4fa!important}
-body.dark .hero,body.dark .hero-art{background:#1b3043!important}
+/* Fondo del banner inspirado en la referencia: conservar intacta la imagen de las bolsas */
+.hero{position:relative;background:radial-gradient(ellipse 47% 115% at 82% 48%,#dff3ff 0%,#e7f5ff 58%,transparent 59%),linear-gradient(115deg,#f8fbff 0%,#f1f7fc 55%,#e8f4fc 100%)!important}
+.hero-art{position:relative;z-index:1;background:transparent!important}
+.hero-copy{position:relative;z-index:1}
+body.dark .hero{background:radial-gradient(ellipse 47% 115% at 82% 48%,#24435a 0%,#203b51 58%,transparent 59%),linear-gradient(115deg,#1b3043 0%,#1b3043 55%,#20384d 100%)!important}
+body.dark .hero-art{background:transparent!important}
